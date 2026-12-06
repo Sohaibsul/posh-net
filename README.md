@@ -10,6 +10,11 @@ every microaneurysm (MA) as a centre, a sub-pixel offset and a radius and render
 **shape tower** predicts truncated signed distance maps of haemorrhages (HE), hard exudates (EX) and soft exudates (SE). Both towers
 read **detached** segmentation logits and add 0.45 M parameters. It is Stage B of the CUA-Net thesis and Paper 2.
 
+**How the reported PoSh-Net is formed.** Like most segmentation results, the reported numbers average the probability maps of several
+trained PoSh-Net networks: three seeds, and for the final IDRiD and DDR rows up to six networks (two training recipes, one or two
+input scales), chosen per lesion on validation data only before the test set was scored. Every controlled comparison uses the same
+number of networks for every model.
+
 Main results: IDRiD test MA AUPR 53.4 %, mean 71.0 % (3 seeds); better than an identical network without towers in 9 of 14
 dataset-lesion pairs (paired image bootstrap), including e-ophtha-MA (+7.1), e-ophtha-EX (+2.8) and MAPLES-DR without adaptation;
 worse in one (SE on DDR). Against our **reproduction of DDFU-Net** scored with the same code: higher on IDRiD for MA, HE and EX
@@ -29,7 +34,7 @@ worse in one (SE on DDR). Against our **reproduction of DDFU-Net** scored with t
 | `scripts/` | the shell scripts that ran each experiment (seeds, folds, order) |
 | `reproductions/ddfu_net/` | **DDFU-Net reproduction**: model, training, evaluation, bootstrap, run scripts and all result files |
 | `paper/` | LaTeX source of Paper 2 (Springer Nature format), table generators and figures |
-| `results/` | `POSH_TABLE.md`, `P2E18.md` (validation-selected ensembles), `P2E19.md` (512 protocol), ... |
+| `results/` | `POSH_TABLE.md`, `P2E18.md` (networks of the reported PoSh-Net, chosen on validation), `P2E19.md` (512 protocol), ... |
 | `docs/` | `protocol_log.md`, `PATHS.md` |
 
 ## How to reproduce
@@ -39,7 +44,7 @@ worse in one (SE on DDR). Against our **reproduction of DDFU-Net** scored with t
    (IDRiD: 44 training images, scale 0.40; DDR: scale 0.58; 30 epochs, final-epoch weights). The exact commands are in `scripts/`.
 4. **Controls:** `src/train/train_ma.py` (no towers) and `src/train/train_pbr.py` (point tower only) with the same seeds.
 5. **Evaluate:** `python src/eval/eval_lg.py --dataset idridoff|ddr|eophtha_ma|eophtha_ex|maples --arms <arms> --ckpt latest.pt`, then
-   `src/experiments/posh_table.py` (controlled comparisons) and `src/experiments/p2e18_pick.py` (validation-selected ensembles).
+   `src/experiments/posh_table.py` (controlled comparisons) and `src/experiments/p2e18_pick.py` (chooses, per lesion and on validation data only, which networks the reported PoSh-Net averages).
 6. **Without training:** download the weights below (`idrid/`, `ddr/`, `idrid_cv/`) and run step 5.
 
 ## DDFU-Net reproduction

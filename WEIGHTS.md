@@ -8,16 +8,16 @@ Download everything: `huggingface-cli download sohaibsulman/posh-net --local-dir
 
 | File | What it is |
 |---|---|
-| `idrid/posh_s0.pt` | PoSh-Net, IDRiD official split, seed (3-seed headline) |
-| `idrid/posh_alt_s0.pt` | PoSh-Net, IDRiD, second recipe (validation-selected ensemble E6) |
+| `idrid/posh_s0.pt` | PoSh-Net, IDRiD official split, one seed (three seeds are averaged) |
+| `idrid/posh_alt_s0.pt` | PoSh-Net, IDRiD, second training recipe (averaged with the first recipe in the reported IDRiD PoSh-Net) |
 | `ddr/posh_s0.pt` | PoSh-Net, DDR, seed |
-| `idrid/posh_s1.pt` | PoSh-Net, IDRiD official split, seed (3-seed headline) |
-| `idrid/posh_alt_s1.pt` | PoSh-Net, IDRiD, second recipe (validation-selected ensemble E6) |
+| `idrid/posh_s1.pt` | PoSh-Net, IDRiD official split, one seed (three seeds are averaged) |
+| `idrid/posh_alt_s1.pt` | PoSh-Net, IDRiD, second training recipe (averaged with the first recipe in the reported IDRiD PoSh-Net) |
 | `ddr/posh_s1.pt` | PoSh-Net, DDR, seed |
-| `idrid/posh_s2.pt` | PoSh-Net, IDRiD official split, seed (3-seed headline) |
-| `idrid/posh_alt_s2.pt` | PoSh-Net, IDRiD, second recipe (validation-selected ensemble E6) |
+| `idrid/posh_s2.pt` | PoSh-Net, IDRiD official split, one seed (three seeds are averaged) |
+| `idrid/posh_alt_s2.pt` | PoSh-Net, IDRiD, second training recipe (averaged with the first recipe in the reported IDRiD PoSh-Net) |
 | `ddr/posh_s2.pt` | PoSh-Net, DDR, seed |
-| `ddr/posh_ma_s0.pt` | PoSh-Net variant in the 4-network DDR ensemble |
+| `ddr/posh_ma_s0.pt` | PoSh-Net MA variant (averaged into the reported DDR PoSh-Net) |
 | `idrid_cv/posh_f0.pt` | PoSh-Net, IDRiD 5-fold CV (also used for the external sets) |
 | `idrid_cv/control_f0_s0.pt` | control (no towers), IDRiD CV |
 | `idrid_cv/pbr_f0_s0.pt` | PBR-Net (point tower only), IDRiD CV |
