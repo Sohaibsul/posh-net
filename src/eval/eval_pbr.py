@@ -1,0 +1,102 @@
+"""Evaluate B3 + PBR head on DDR (valid / test) with exactly the eval_seg_v6 protocol of every other Stage B row: original image,
+LANCZOS to scale 0.58, tiles 512 overlap 0.25, segmentation with 4 flips, scored at NATIVE resolution against the original .tif labels,
+pooled AUPR from 2000-bin histograms, IoU / Dice at 0.5. The PBR maps are computed without flips (offsets are direction-dependent),
+rendered at native resolution and blended into the MA channel: MA = (1 - w) p_seg + w p_render, for every w of the grid in one pass.
+Writes <out>_w<w>_ddr_<split>.{npz,txt} in the eval_seg_v6 format (so paired bootstraps work unchanged) and <out>_ddr_<split>_wgrid.json.
+The headline w is the one chosen on DDR VALIDATION (pre-registered: argmax of validation MA AUPR; ties -> smaller w)."""
+import argparse, json, os, sys
+import numpy as np, torch, torch.nn.functional as F
+from PIL import Image
+HERE = os.path.dirname(os.path.abspath(__file__)); V7 = os.path.abspath(os.path.join(HERE, '..', '..')); V6 = '/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026'
+sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(V6, 'stage_b', 'code'))
+from pbr_model import tiled_pbr, decode, render  # noqa: E402
+from va_model import install  # noqa: E402  (also loads VA-PBR checkpoints)
+install()
+from seg_infer_v6 import tiled_probs, hist_pos_neg, ap_from_hist, build_models, IMN, gauss  # noqa: E402
+ROOT = os.path.expanduser('~/Desktop/CUA-Net/data/ddr/DDR-dataset/lesion_segmentation'); CL = ['MA', 'HE', 'EX', 'SE']; RES = os.path.join(V7, 'stage_b', 'results')
+IDRID = os.path.expanduser('~/Desktop/CUA-Net/data/refined_idrid/A. Segmentation')
+IDRID_DIR = {'MA': '1. Microaneurysms', 'HE': '2. Haemorrhages', 'EX': '3. Hard Exudates', 'SE': '4. Soft Exudates'}
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('--checkpoint', nargs='+', required=True, help='several = ensemble: segmentation probabilities and rendered maps averaged'); ap.add_argument('--split', default='valid'); ap.add_argument('--out', required=True)
+    ap.add_argument('--ws', default='0,0.25,0.5,0.75,1'); ap.add_argument('--scale', type=float, default=0.58); ap.add_argument('--limit', type=int, default=0)
+    ap.add_argument('--score_size', type=int, default=0, help='DDFU-Net style protocol: score at N x N (probabilities and masks resized, aspect not kept)')
+    ap.add_argument('--mask_resize', choices=['nearest', 'any'], default='nearest', help='how masks are shrunk for --score_size: nearest pixel, or lesion if any covered pixel is lesion')
+    ap.add_argument('--checkpoint2', nargs='*', default=[], help='Amendment 16: second model group at --scale2; its HE/EX/SE probabilities are averaged with the first group (MA unchanged)'); ap.add_argument('--scale2', type=float, default=0.27)
+    ap.add_argument('--ms_all', action='store_true', help='Amendment 22: with --checkpoint2, also average MA (segmentation and rendered map) over the two scale groups')
+    ap.add_argument('--lesion', action='store_true', help='also count MA at lesion (object) level: a GT MA is found / a predicted MA is correct if they overlap within 2 px')
+    ap.add_argument('--dataset', choices=['ddr', 'idrid'], default='ddr', help='idrid: IDRiD segmentation (proposal root dataset), split train (54, used as validation: the model never saw IDRiD) or test (27)'); a = ap.parse_args()
+    dev = torch.device('cuda' if torch.cuda.is_available() else 'cpu'); models = build_models(a.checkpoint, dev); models2 = build_models(a.checkpoint2, dev) if a.checkpoint2 else []; WS = sorted(set(float(w) for w in a.ws.split(',')))
+    if a.dataset == 'ddr':
+        d = os.path.join(ROOT, a.split); lab = os.path.join(d, 'segmentation label' if a.split == 'valid' else 'label'); imd = os.path.join(d, 'image')
+        gtp = lambda f, c: os.path.join(lab, c, os.path.splitext(f)[0] + '.tif')
+    else:
+        sub = 'a. Training Set' if a.split == 'train' else 'b. Testing Set'; imd = os.path.join(IDRID, '1. Original Images', sub)
+        gtp = lambda f, c: os.path.join(IDRID, '2. All Segmentation Groundtruths', sub, IDRID_DIR[c], os.path.splitext(f)[0] + f'_{c}.tif')
+    files = sorted(x for x in os.listdir(imd) if not x.startswith('.'))[: a.limit or None]; NPX = []
+    POS = {w: [] for w in WS}; NEG = {w: [] for w in WS}; DICE = {w: [] for w in WS}; CNT = {w: [] for w in WS}; LES = {w: [] for w in WS}; npk = []
+    for n, f in enumerate(files):
+        im = Image.open(os.path.join(imd, f)).convert('RGB'); W, H = im.size; NPX.append(W * H)
+        sm = np.array(im.resize((round(W * a.scale), round(H * a.scale)), Image.LANCZOS), np.uint8); h, w_ = sm.shape[:2]
+        p = tiled_probs(models, sm, ps=512, overlap=0.25, flips=True, dev=dev); rend = 0
+        up = F.interpolate(torch.from_numpy(p)[None], size=(H, W), mode='bilinear', align_corners=False)[0].numpy()
+        if models2:                                                                        # multi-scale: HE/EX/SE = mean of the two scales
+            sm2 = np.array(im.resize((round(W * a.scale2), round(H * a.scale2)), Image.LANCZOS), np.uint8); p2 = tiled_probs(models2, sm2, ps=512, overlap=0.25, flips=True, dev=dev)
+            u2 = F.interpolate(torch.from_numpy(p2)[None], size=(H, W), mode='bilinear', align_corners=False)[0].numpy(); k0 = 0 if a.ms_all else 1
+            up[k0:] = (up[k0:] + u2[k0:]) / 2; del p2, u2
+        for model in models:
+            if not hasattr(model, 'pbr_heat'): continue                                   # plain B3 checkpoint: no rendered map (w has no effect)
+            _, heat, off, logr = tiled_pbr(model, sm, IMN, gauss, ps=512, overlap=0.25, dev=dev)
+            cx, cy, r, s = decode(heat, off, logr); npk.append(len(s)); rend = rend + render(cx, cy, r, s, W / w_, H / h, H, W) / len(models)
+        if models2 and a.ms_all:                                                          # Amendment 22: rendered MA of both scale groups
+            r2 = 0; h2, w2 = sm2.shape[:2]
+            for model in models2:
+                _, heat, off, logr = tiled_pbr(model, sm2, IMN, gauss, ps=512, overlap=0.25, dev=dev)
+                cx, cy, r, s = decode(heat, off, logr); r2 = r2 + render(cx, cy, r, s, W / w2, H / h2, H, W) / len(models2)
+            rend = (rend + r2) / 2; del sm2
+        gts = []
+        for c in CL:
+            q = gtp(f, c)
+            gts.append((np.array(Image.open(q).convert('L')) > 0) if os.path.exists(q) else np.zeros((H, W), bool))
+        if a.score_size:                                                                   # DDFU-Net protocol: everything at S x S
+            S = a.score_size; rs = lambda m: F.interpolate(torch.from_numpy(np.ascontiguousarray(m, dtype=np.float32))[None, None] if m.ndim == 2 else torch.from_numpy(m)[None], size=(S, S), mode='bilinear', align_corners=False, antialias=True)[0]
+            up = rs(up).numpy(); rend = rs(rend)[0].numpy() if not np.isscalar(rend) else rend
+            if a.mask_resize == 'nearest': gts = [np.array(Image.fromarray(g).resize((S, S), Image.NEAREST)) for g in gts]
+            else: gts = [F.interpolate(torch.from_numpy(g.astype(np.float32))[None, None], size=(S, S), mode='area')[0, 0].numpy() > 0 for g in gts]
+        rest = [hist_pos_neg(up[ci], gts[ci]) for ci in range(1, 4)]; rest_c = []
+        for ci in range(1, 4):
+            pr, gt = up[ci] > 0.5, gts[ci]; rest_c.append(([(pr & gt).sum(), (pr & ~gt).sum(), (~pr & gt).sum(), gt.sum()], 2 * (pr & gt).sum() / (pr.sum() + gt.sum()) if gt.any() else np.nan))
+        for w in WS:
+            ma = (1 - w) * up[0] + w * rend; gt = gts[0]; a_, b_ = hist_pos_neg(ma, gt); pr = ma > 0.5
+            POS[w].append([a_] + [x[0] for x in rest]); NEG[w].append([b_] + [x[1] for x in rest])
+            CNT[w].append([[(pr & gt).sum(), (pr & ~gt).sum(), (~pr & gt).sum(), gt.sum()]] + [x[0] for x in rest_c])
+            DICE[w].append([2 * (pr & gt).sum() / (pr.sum() + gt.sum()) if gt.any() else np.nan] + [x[1] for x in rest_c])
+            if a.lesion:
+                from scipy import ndimage
+                gl, gn = ndimage.label(gt); pl, pn = ndimage.label(pr); prd, gtd = ndimage.binary_dilation(pr, iterations=2), ndimage.binary_dilation(gt, iterations=2)
+                gh = len(np.setdiff1d(np.unique(gl[prd]), [0])); ph = len(np.setdiff1d(np.unique(pl[gtd]), [0])); LES[w].append([gn, gh, pn, ph])
+        if (n + 1) % 25 == 0: print('image', n + 1, flush=True)
+    summ = {}
+    for w in WS:
+        pos, neg, dice, cnt = np.array(POS[w], np.int64), np.array(NEG[w], np.int64), np.array(DICE[w]), np.array(CNT[w], np.int64); N = len(files)
+        apimg = np.array([[ap_from_hist(pos[i, c], neg[i, c]) for c in range(4)] for i in range(N)]); tag = f'{a.out}_w{w:g}' + (f'_s{a.score_size}{a.mask_resize}' if a.score_size else '')
+        if a.lesion:
+            le = np.array(LES[w], np.int64).sum(0); rec, pre = le[1] / max(le[0], 1), le[3] / max(le[2], 1)
+            json.dump(dict(n_gt=int(le[0]), gt_found=int(le[1]), n_pred=int(le[2]), pred_correct=int(le[3]), recall=rec, precision=pre, f1=2 * rec * pre / max(rec + pre, 1e-9)),
+                      open(os.path.join(RES, f'{tag}_{a.dataset}_{a.split}_lesion.json'), 'w'), indent=1)
+        np.savez(os.path.join(RES, f'{tag}_{a.dataset}_{a.split}.npz'), pos=pos, neg=neg, dice=dice, cnt=cnt, apimg=apimg, files=np.array(files), npx=np.array(NPX))
+        pa = [ap_from_hist(pos[:, c].sum(0), neg[:, c].sum(0)) for c in range(4)]; t = cnt.sum(0); iou = t[:, 0] / np.maximum(t[:, 0] + t[:, 1] + t[:, 2], 1)
+        rng = np.random.default_rng(0); bA = [ap_from_hist(pos[ix, 0].sum(0), neg[ix, 0].sum(0)) for ix in (rng.integers(0, N, N) for _ in range(1000))]
+        L = [f'{a.dataset} {a.split} ({N} images, scale {a.scale}, patch 512, overlap 0.25, seg flips True, PBR no flips, scored at native), {a.checkpoint}, MA = (1-w) seg + w render, w = {w:g}',
+             'lesion | pooled AUPR [CI] | per-image mean AP | pooled IoU@0.5 | Dice | n_img_with_lesion']
+        for c, nm in enumerate(CL):
+            L.append(f'{nm}: AUPR {pa[c]:.3f}' + (f' [{np.percentile(bA, 2.5):.3f}, {np.percentile(bA, 97.5):.3f}]' if c == 0 else '') + f' | imgAP {np.nanmean(apimg[:, c]):.3f} | IoU {iou[c]:.3f} | Dice {np.nanmean(dice[:, c]):.3f} | {int((cnt[:, c, 3] > 0).sum())}')
+        L.append(f'mAP(pooled) {np.nanmean(pa):.3f} | mIoU(pooled) {iou.mean():.3f} | mean Dice {np.nanmean(np.nanmean(dice, 0)):.3f} | PBR peaks per image {np.mean(npk):.0f}')
+        open(os.path.join(RES, f'{tag}_{a.dataset}_{a.split}.txt'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L), flush=True)
+        summ[f'{w:g}'] = dict(MA_aupr=pa[0], MA_iou=float(iou[0]), MA_dice=float(np.nanmean(dice[:, 0])), mAUPR=float(np.nanmean(pa)))
+    json.dump(summ, open(os.path.join(RES, f'{a.out}_{a.dataset}_{a.split}' + (f'_s{a.score_size}{a.mask_resize}' if a.score_size else '') + '_wgrid.json'), 'w'), indent=1); print('PBREVALDONE', json.dumps(summ), flush=True)
+
+
+if __name__ == '__main__':
+    main()
