@@ -1,0 +1,86 @@
+{
+ "idridoff": {
+  "MA": {
+   "key": "poshE6^ms",
+   "thr": 801,
+   "val": {
+    "poshE3": 57.85,
+    "poshE3^ms": 58.77,
+    "poshE6": 58.41,
+    "poshE6^ms": 59.21
+   }
+  },
+  "HE": {
+   "key": "poshE6",
+   "thr": 1110,
+   "val": {
+    "poshE3": 75.64,
+    "poshE3^ms": 75.07,
+    "poshE6": 75.68,
+    "poshE6^ms": 75.38
+   }
+  },
+  "EX": {
+   "key": "poshE6^ms",
+   "thr": 854,
+   "val": {
+    "poshE3": 83.02,
+    "poshE3^ms": 84.64,
+    "poshE6": 83.16,
+    "poshE6^ms": 84.69
+   }
+  },
+  "SE": {
+   "key": "poshE6^ms",
+   "thr": 103,
+   "val": {
+    "poshE3": 62.82,
+    "poshE3^ms": 64.8,
+    "poshE6": 64.16,
+    "poshE6^ms": 65.97
+   }
+  }
+ },
+ "ddr": {
+  "MA": {
+   "key": "ddrposh4",
+   "thr": 662,
+   "val": {
+    "ddrsa@3": 39.18,
+    "ddrsa@3^ms": 39.2,
+    "ddrposh4": 39.32,
+    "ddrposh4^ms": 39.31
+   }
+  },
+  "HE": {
+   "key": "ddrposh4",
+   "thr": 1131,
+   "val": {
+    "ddrsa@3": 73.34,
+    "ddrsa@3^ms": 72.48,
+    "ddrposh4": 73.54,
+    "ddrposh4^ms": 72.64
+   }
+  },
+  "EX": {
+   "key": "ddrsa@3^ms",
+   "thr": 1223,
+   "val": {
+    "ddrsa@3": 74.37,
+    "ddrsa@3^ms": 75.14,
+    "ddrposh4": 74.43,
+    "ddrposh4^ms": 75.14
+   }
+  },
+  "SE": {
+   "key": "ddrposh4",
+   "thr": 644,
+   "val": {
+    "ddrsa@3": 67.56,
+    "ddrsa@3^ms": 66.48,
+    "ddrposh4": 67.66,
+    "ddrposh4^ms": 66.46
+   }
+  }
+ }
+}
