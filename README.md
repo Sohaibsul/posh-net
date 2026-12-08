@@ -63,6 +63,15 @@ Differences to the published numbers are attributed to details the description d
 - e-ophtha MA / EX (Decenciere et al., IRBM 2013, doi:10.1016/j.irbm.2013.01.010)
 - MAPLES-DR (Lepetit-Aimon et al., Sci. Data 2024, doi:10.1038/s41597-024-03739-6)
 
+## Data splits
+
+The exact IDRiD splits are in `splits/`:
+
+- `idrid_official_split.json`: the official split with the 10 validation images held out from the 54 training images (44 train, 10 valid, 27 test). Used for all official-split results.
+- `idrid_cv_folds.json`: the five-fold cross-validation over all 81 images (test, valid and train images of each fold). It is produced by `src/data/make_idrid_cv.py` (numpy seed 0, validation seed 100 + fold).
+
+DDR uses its official segmentation split (383 / 149 / 225), so no extra file is needed.
+
 ## Trained weights
 All final weights (and the weights of the reproduced methods) are in the private Hugging Face model repository
 **[sohaibsulman/posh-net](https://huggingface.co/sohaibsulman/posh-net)**. The full list with one line per file is in [`WEIGHTS.md`](WEIGHTS.md).
