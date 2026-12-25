@@ -1,10 +1,10 @@
-# Weights (sohaibsulman/posh-net, private Hugging Face model repository)
+# Weights (sohaibsulman/posh-net, Hugging Face model repository)
 
 https://huggingface.co/sohaibsulman/posh-net
 
 Weights only (optimizer states removed), PyTorch `torch.load(path, map_location="cpu")` -> state dict (`*.pt`), or a folder for the aligned encoder.
 
-Download everything: `huggingface-cli download sohaibsulman/posh-net --local-dir weights/` (log in first; the repository is private).
+Download everything: `huggingface-cli download sohaibsulman/posh-net --local-dir weights/`.
 
 | File | What it is |
 |---|---|

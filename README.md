@@ -1,14 +1,12 @@
-# PoSh-Net: point and shape representations for size-specific DR lesion segmentation (Paper 2 / Stage B of CUA-Net)
+# PoSh-Net: point and shape representations for size-specific DR lesion segmentation
 
-> Research repository of the MS thesis *CUA-Net: A Clinically Guided Uncertainty-Aware Network for Multimodal DR Segmentation*
-> (Sohaib Sulman, FAST-NUCES Islamabad; supervisor Dr. Akhtar Jamil, co-supervisor Mr. Atif Saeed). Part of three repositories:
-> `fundusthick` (Paper 1, Stage A), `posh-net` (Paper 2, Stage B), `cuanet-grading` (Paper 3, Stage C and the end-to-end pipeline).
+> Code, results and protocol of the paper *PoSh-Net: Point and Shape Representations for Size-Specific Diabetic Retinopathy Lesion Segmentation* (Sohaib Sulman, Akhtar Jamil, Muhammad Atif Saeed, Alaa Ali Hameed, Roland Aydin).
 
 ## What this repository is
 PoSh-Net gives each DR lesion size its own output representation on a shared SegFormer-B2 network: a **point tower** predicts
 every microaneurysm (MA) as a centre, a sub-pixel offset and a radius and renders it as a soft disc at native resolution, and one
 **shape tower** predicts truncated signed distance maps of haemorrhages (HE), hard exudates (EX) and soft exudates (SE). Both towers
-read **detached** segmentation logits and add 0.45 M parameters. It is Stage B of the CUA-Net thesis and Paper 2.
+read **detached** segmentation logits and add 0.45 M parameters.
 
 **How the reported PoSh-Net is formed.** Like most segmentation results, the reported numbers average the probability maps of several
 trained PoSh-Net networks: three seeds, and for the final IDRiD and DDR rows up to six networks (two training recipes, one or two
@@ -77,7 +75,7 @@ All final weights (and the weights of the reproduced methods) are in the private
 **[sohaibsulman/posh-net](https://huggingface.co/sohaibsulman/posh-net)**. The full list with one line per file is in [`WEIGHTS.md`](WEIGHTS.md).
 
 ## Protocol
-Every experiment was registered in `docs/protocol_log.md` (dated entry: data, model, metric and decision rule) **before** its test
+Every experiment was registered in `docs/protocol.md` (dated entry: data, model, metric and decision rule) **before** its test
 result was read; choices were made on validation data only, test sets were scored once, and results are reported whatever their sign.
 Paired bootstrap (2,000 resamples, seed 0); a 95 % interval that excludes zero is called significant.
 

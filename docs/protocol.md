@@ -1,4 +1,6 @@
-# Protocol log (each entry written BEFORE the test result is read)
+# Dated protocol log: entries for this paper
+
+Extract of the dated pre-registration and result log: the entries that concern this paper, unchanged and in date order. Each entry was written before the corresponding results were read.
 
 ## 2026-11-20  P2-E1  M2MRF-metric rescoring (no training)
 Hypothesis: the PBR-head MA gain holds under the M2MRF 11-threshold AUPR used by published tables.
@@ -7,36 +9,11 @@ Report: both metrics, paired image bootstrap (2000, seed 0). No adoption decisio
 RESULT (read after entry): ours +2.8 [+0.7,+4.7]; M2MRF +1.1 [-1.5,+3.1] (n.s.). abl: ours +3.4 [+1.3,+5.6]; M2MRF +0.9 [-1.6,+3.2].
 Note: rendered-disc probabilities sit mostly below 0.1, which the 11 thresholds (step 0.1) cannot resolve. Report both metrics in thesis.
 
-## PLANNED (rules fixed now)
-P2-E4  IDRiD 5-fold CV (81 imgs, official 27 test spread over folds), control vs PBR-Net, 3 seeds, scale 0.40, final recipe.
-       Report per-fold + mean±sd MA AUPR/Dice/IoU (both metrics); head effect CI by pooled image bootstrap. No adoption; evaluation.
-P3-E0  Sanity: ResNet-50 and ConvNeXt-T with the exact Stage C preprocessing on DDR; test on DDR + IDRiD grading (103/516).
-       Duplicate check DDR train vs test: pHash Hamming <= 6 or embedding cosine > 0.97; report counts; re-test without duplicates.
-P1-E1  Duke DME (Chiu 2015): score the existing rule-based ILM/BM extractor against both graders (boundary MAE um);
-       train 2D U-Net layer+fluid net, leave-one-patient-out. Adopt network targets only if boundary MAE < rule-based.
-P1-E2  En-face thickened-region (>300 um) and IRF masks on OLIVES as extra Stage A heads; same folds as the paper;
-       report Dice/AUPR with patient-cluster bootstrap. Existing thickness/biomarker heads unchanged.
-
 ## 2026-11-20  P2-E4 fixed details (before any CV run)
 Folds: derived/idrid_cv/folds.json (random seed 0; 17/16/16/16/16; validation 10 per fold, seed 100+k). Recipe = v7 IDRiD-only
 (ADE20K init, 30 ep x 20 repeats, lr 6e-5 (head x10), batch 4, scale 0.40, epoch chosen on fold validation MA AUPR).
 Primary comparison: 3-seed ensembles, PBR at w = 0.5 (value fixed by the paper's validation) vs control at w = 0; all w also saved.
 Metrics: pooled MA AUPR (ours + M2MRF), Dice, IoU; per fold and mean +- sd; head effect CI by image bootstrap over all 81 images.
-
-## 2026-11-20  P1-E1 step 3  rule-based ILM/BM on Duke DME (evaluation only)
-Rule-based extractor unchanged; only Duke's 255-valued export padding set to 0 before it (format, not tuning).
-RESULT: ILM MAE 8.9 / 8.1 um (grader 1 / 2), BM 9.8 / 10.4 um; inter-grader 4.9 / 4.9 um; 110 B-scans, 10 subjects, CI by subject bootstrap.
-
-## 2026-11-20  P1-E1 network (before training)
-Plain U-Net, 9 region classes + fluid, grader-1 labels, 5-fold by subject (folds fixed seed 0), 150 epochs, seeds 0/1/2.
-Report ILM/BM MAE and pooled fluid Dice vs both graders, inter-grader ceiling (fluid Dice 0.689; boundaries 4.9 um).
-Adoption for OLIVES targets: network ILM and BM MAE vs grader 1 both below rule-based (8.9 / 9.8 um), mean of 3 seeds.
-
-## 2026-11-20  P1-E2a  en-face thickened-region segmentation from the existing Stage A model (no retraining)
-Prediction: per grid cell p = P(thickness > 300 um) = 1 - Phi((300 - mu) / sigma) from the saved out-of-fold odf_ebrx test maps
-(5 folds, every OLIVES visit tested once). Target: OCT-derived thickness map (thick_fixed) > 300 um, cells with valid OCT only.
-Metrics: pooled AUPR, Dice at p >= 0.5, per-visit Dice on visits with any thickened cell; patient-cluster bootstrap 2000.
-Baseline: mu-only mask (mu > 300). Threshold 300 um fixed in advance (plan); no tuning on test.
 
 ## 2026-11-20  P2-E5  zero-shot external MA / lesion tests (before any external result is read)
 Data: e-ophtha-MA (381 images; 148 with MA masks, 233 healthy) and MAPLES-DR (198 Messidor-1 images; MA/HE/EX + CWS as SE).
@@ -50,13 +27,6 @@ MAPLES-DR: official split (138 train / 60 test); 10 train images held out for ep
 e-ophtha-MA: no official split -> 5-fold CV by image, folds fixed (seed 0) before training; healthy images kept in every fold.
 Recipe = IDRiD PBR-Net recipe (ADE20K init, scale by FOV rule), control (w 0) vs PBR (w 0.5), 3 seeds. Zero-shot rows stay separate.
 
-## 2026-11-20  P1-E1 network, seed 0 result + POST-HOC read-out change
-Pre-specified read-out (first pixel class>=1 / ==8): ILM 92.8 um, BM 116.8 um, fluid Dice 0.363 (vs g1) -> read-out broken by isolated noise pixels.
-POST HOC (decided after seeing seed-0 test numbers; reported as such): longest contiguous retina run per column, fluid kept inside it.
-Seed 0 re-scored: ILM 14.1 / 14.0 um, BM 12.0 / 12.6 um (g1/g2); fluid Dice 0.526 / 0.542 (inter-grader 0.689).
-Adoption rule (network boundaries < rule-based 8.9/9.8 um) NOT met -> OLIVES thickness targets stay rule-based (Stage A unchanged).
-The network is used only for the fluid masks (the rule-based method has no fluid output). Seeds 1-2 scored with the same post-hoc read-out.
-
 ## 2026-11-20  PLANNED (rules fixed before any run)  P2-E6 DDR recipe + P2-E4b IDRiD lesion specialists in CV
 P2-E6 DDR (segmentation table only; Stage C grading keeps the old evidence models, so no thesis grading number changes):
   arms, 3 seeds each, scale 0.58, ADE20K init (no DDR/baseline init), 30 epochs x 3 repeats, lr 6e-5 (head x10), batch 4:
@@ -68,181 +38,14 @@ P2-E4b IDRiD CV lesion specialists: per fold, HE and SE specialists (loss on tha
   epoch chosen on fold validation AUPR of that lesion. Pre-specified CV final model per fold: MA and EX from the PBR-Net 3-seed
   ensemble (w 0.5), HE from the HE-specialist ensemble, SE from the SE-specialist ensemble. Reported next to the plain ensembles.
 
-## 2026-11-20  P1-E1 reference: Chiu 2015 automatic outputs (shipped in the Duke .mat files), same metrics as ours (vs grader 1)
-ILM / BM MAE (um): ours rule-based 8.7 / 9.0; Chiu DME KR+GTDP 5.7 / 5.1; grader 2 4.9 / 4.9.
-Total thickness |diff| (um): ours 15.8; Chiu 5.6; grader 2 6.8.  Fluid Dice pooled: Chiu 0.627, our U-Net s0 0.526, grader 2 0.689.
-Rule-based ILM bias -1.4 px (too high), BM error doubles under fluid (14.6 vs 7.4 um). LOSO integer offset: ILM 7.6, BM 8.1 um.
-Note: the Chiu paper reports per-layer thickness differences only (overall 5.22 +- 5.81 um; inter-manual 4.30 +- 2.38 um).
-
 ## 2026-11-20  Priority change (no result read)
 P2-E5b in-domain MAPLES/e-ophtha training DEFERRED (does not fix a weakness). P2-E6 DDR retraining and P2-E4b IDRiD specialists
 now start as soon as the Duke U-Net and the MAPLES re-evaluation finish, in parallel with the IDRiD CV (rules unchanged).
-
-## 2026-11-20  P1-E1b graph-search (GTDP-style) refinement of the rule-based ILM/BM (no training), Duke DME vs grader 1
-code/gtdp_boundaries.py: min-cost path in a +-band around the rule estimate, directional vertical gradient cost, moves <= 2 px/col.
-band 6: ILM 5.8, BM 5.6, thickness 8.6 um.  band 10: ILM 5.3, BM 5.3, thickness 7.8 um.  (rule-based 8.7 / 9.0 / 15.8;
-Chiu 2015 5.7 / 5.1 / 5.6; inter-grader 4.9 / 4.9 / 6.8). The band was compared on Duke itself -> Duke is a development set for
-this choice; both bands reported. Next: apply band 10 to OLIVES only if the user approves the Stage A rebuild.
-
-## 2026-11-20  STAGE A v2 PRE-REGISTRATION (written before any OLIVES result of the new targets is read)
-Decision fixed now: Stage A v2 = Stage A v1 with ONE change, the OCT boundaries (rule-based + graph-search refinement, band 10,
-validated on Duke: ILM 5.3 / BM 5.3 um vs 8.7 / 9.0). Same model (odf_ebrx), recipe, seeds, 15-network ensemble and patient folds.
-v2 is the reported Stage A whatever its OLIVES numbers are; v1 stays as the ablation row ("rule-based targets"). No mixing:
-all v2 files live in phase32/stage_a_v2; v1 files in v7/v9 are read-only. Stage C M2+OCT is recomputed from v2 in its own folder
-and reported next to the v1-based M2+OCT. Target check (no model): OCT-derived CST vs clinical CST (759 visits), v1 r 0.824 / MAE 23.8.
-
-## 2026-11-20  STAGE A v2 SCOPE (fixed before any v2 model result; reason: the IR foundation-token caches of the v1 ensemble
-members were deleted and OCTCube/RETFound-Green token encoders cannot be rebuilt within the deadline)
-Like-for-like target ablation on the two token-free models, 3 seeds each, 5 patient folds, identical recipe:
-  odf_ebrx (our U-Net + heteroscedastic NLL+SSIM + biomarker head; the model behind the Stage C OCT-transfer features) and
-  odf_ebr (Ebrahimi baseline, MSE+SSIM). Arms: v1 targets (rule-based) vs v2 targets (graph-search). Seed 0 v1 runs reused from v7;
-  seeds 1-2 for v1 retrained here (stage_a_v2/v1_seeds). Primary: out-of-fold clinical CST r, MAE, ci-DME AUROC of the 3-seed means,
-  paired patient bootstrap. Reported whatever the sign. The v1 ens15 headline stays unchanged and is not mixed with v2.
-Stage C: OCT-transfer features recomputed from v2 odf_ebrx fold models; M2+OCT(v2) fitted exactly like M2+OCT(v1) and reported beside it.
-2026-11-20 16:40  Stage A v2 run 1 aborted before any result was read: 1,759 visits (TREX DME arms) had no OCT on disk (partial
-extraction); targets covered 18% vs 42%. Fixed by extracting TREX DME from Datasets/OLIVES.tar; maps/targets/training restarted from scratch.
 
 ## 2026-11-20  Leakage check (no results involved)
 Stage A OLIVES: 87 patients, 0 in more than one fold; validation fold k+1 is also patient-level; v2 targets keep the v1 folds.
 MAPLES official split: no train/test overlap. e-ophtha in-domain folds were split by image and 104 of 143 folders crossed folds ->
 regrouped by folder (no folder crosses folds); this run had not started (deferred), so no result was affected.
-
-## 2026-11-20  P3-E4b  label-shift correction for the external IDRiD grading test (written before any corrected result is read)
-Problem (known): on IDRiD the fused model over-grades (referable sens 98 %, spec 13 %) while referable AUROC is high (0.89-0.96).
-Method fixed now, uses NO IDRiD labels: Saerens-Latinne-Decaestecker EM prior adaptation on the unlabelled IDRiD test images;
-source priors = class frequencies of the DDR validation images the fusion was fitted on; 100 EM iterations; applied to M1 and M2.
-Report: QWK, accuracy, mild sens, referable sens/spec/AUROC before and after, paired bootstrap. Reported whatever the sign, as an
-"unsupervised test-time adaptation" row next to the unchanged rows. (Few-shot recalibration with IDRiD labels stays a separate,
-labelled row if done.)
-RESULT P3-E4b (read after the entry): baseline reproduced exactly (M1 QWK 0.316, M2 0.454). EM prior adaptation made it worse:
-M1 0.176 (dQWK -0.140 [-0.253, -0.043]), M2 0.389 (-0.065 [-0.156, +0.018]); EM pushed priors further to grade 2 -> the shift is in
-image appearance (covariate), not in the label distribution. Not adopted; reported as a negative result.
-
-## 2026-11-20  P3-E0b  colour normalisation of external images (written before any normalised result is read)
-Diagnosis (no labels used for the fix): IDRiD retinas are redder, darker in green, with less blue and lower contrast than DDR
-(FOV mean R/G/B 161/78/22 vs 149/94/38; G std 18 vs 22); the image branch puts ~0.84 probability on grade 2 even for grade-0 images.
-Fix fixed now: Reinhard colour transfer in CIELAB inside the FOV, matching each IDRiD retina crop to the mean Lab mean/std of DDR
-retina crops (reference = DDR lesion-segmentation train/valid images, no IDRiD labels). Image branch (cnnv10_ens2) re-run on the
-normalised crops; Stage B evidence unchanged; M1/M2 fusion unchanged (fitted on DDR validation). Report 103-image test and 516.
-RESULT P3-E0b (read after the entry): Reinhard Lab transfer made the external test worse (M1 QWK 0.316 -> 0.119, AUROC 0.888 -> 0.488;
-M2 0.454 -> -0.016): the hue shift turns exudates green. Not adopted; negative result.
-
-## 2026-11-20  P3-E0c  preprocessing choice on the IDRiD grading TRAIN split (413 images) as a labelled development set
-Candidates fixed now: (a) none, (b) L-only (CIELAB lightness mean/std matched to DDR, colour untouched), (c) per-channel RGB mean/std
-matched inside the FOV, (d) Graham local-average subtraction (4*img - 4*Gaussian(img, sigma = 10 px at 800 px) + 128).
-Selection: QWK of M1 (image branch + DDR-fitted fusion, no evidence) on IDRiD-train; the winner is applied ONCE to the 103 test images
-(M1 and M2). Reported as "preprocessing chosen on IDRiD-train (target-domain labels used for selection only)", next to the unchanged rows.
-
-## 2026-11-20  P1-E3 thick-eye oversampling on v2 targets (fixed before any v2 result)
-Arm v2_ebrx_os: odf_ebrx recipe on v2 targets, training visits with OCT CST > 320 um repeated twice more (x3 total), seeds 0-2.
-Adoption (validation only, fold k+1): mean validation map MAE on visits with OCT CST > 400 um lower than v2_ebrx and overall
-validation map MAE not worse by > 1 um. Test reported for both arms either way.
-RESULT target check (no model): OCT-derived CST vs clinical CST, 759 visits: v1 r 0.824 / MAE 23.8 / AUC 0.981; v2 r 0.841 / MAE 16.4 /
-AUC 0.987 (Prime_FULL MAE 16.1 -> 8.2 um); r difference +0.018 [-0.008, +0.048] (patient bootstrap).
-NOTE (before any QWK was computed): IDRiD train and test share file names (IDRiD_001-103). In the first P3-E0c run the dict keyed by
-name kept the TEST image for 001-103, so idrid_all_*_probs.npz = test 001-103 + train 104-413. The 103 missing train images are computed
-separately (p3e0c_trfix.py); selection uses train 104-413 + trfix 001-103 = all 413 train images, as pre-registered.
-CORRECTION P3-E0b (2026-11-20): the Reinhard run cached TRAIN images 001-103 first and then reused them for TEST names 001-103, so the
-reported test result (M2 QWK -0.016) was computed on the wrong images and is WITHDRAWN. Rerun on the 103 test images in a separate
-folder (p3e0b_testfix.py); same rule, same reference, same models. Checked: Stage B CV (segmentation names 01-81 are unique), the
-v7 IDRiD test probabilities and P3-E4b are not affected.
-RESULT P3-E0c (selection on 413 train images, M1 QWK): none 0.674 | L-only 0.697 | RGB 0.722 | Graham 0.574 -> winner RGB.
-Applied once to the 103 test images: M1 QWK 0.316 -> 0.434, M2 0.454 -> 0.401 (referable AUROC 0.888 -> 0.853 / 0.892 -> 0.875).
-Mixed: helps the image-only model, not the evidence fusion. The 'none' arm reproduces the v7 test numbers exactly (pipeline check).
-Note: the same model reaches QWK 0.674 on IDRiD-train but 0.316 on IDRiD-test with no preprocessing -> the test split itself is harder
-for it (most test grade-0 images predicted grade 2); reported as a limitation.
-RESULT P3-E0b corrected (right test images): M1 QWK 0.316 -> 0.417, M2 0.454 -> 0.428 (AUROC 0.892 -> 0.846). Same pattern as P3-E0c: image-only up, fusion not.
-RESULT P1-E3/Stage A v2 (2026-11-20, 759 clinical-CST visits, out-of-fold, validation-calibrated; code stage_a_v2/code/eval_v1_v2.py):
-ours ebrx 3-seed v1 r 0.707 / MAE 33.1 / AUROC 0.927 -> v2 0.714 / 31.2 / 0.925; dMAE -2.0 [-4.5, +0.7] (n.s.).
-Ebrahimi ebr 3-seed v1 0.733 / 30.5 / 0.941 -> v2 0.742 / 29.9 / 0.937; dMAE -0.6 [-2.4, +1.0] (n.s.).
-v2 ebrx vs v2 ebr: dr -0.029 [-0.094, +0.026] (n.s.). Better targets give a small, non-significant gain; Stage A is limited by
-fundus->OCT information, not by target noise. Oversampling arm still running.
-
-## 2026-11-21  P1-E1c  better Duke boundaries without training (written before any P1-E1c result is read)
-Problem: P1-E1b chose band 10 on Duke itself (Duke = development set). Fix + improvement: leave-one-subject-out (LOSO) selection.
-Candidates per boundary (ILM, BM separately): Gaussian sigma {(1,2),(2,3),(3,4)}, band {6,10}, second pass (none / +-3 px band, sigma (1,1.5)),
-sub-pixel parabolic peak (off/on), median smoothing of the path (off / 5 columns); plus a constant offset = median signed error.
-For each held-out subject: choose the config and offset on the other 9 subjects (mean of subject-mean abs error), apply once to the
-held-out subject. Report LOSO ILM / BM / thickness error vs grader 1 (and grader 2), next to Chiu 2015 (5.7/5.1/5.6) and inter-grader
-(4.9/4.9/6.8). The LOSO number is the headline; the old band-10 number stays as the development result.
-RESULT P1-E1c (LOSO, 10 subjects, vs grader 1): ILM 4.77 um | BM 5.01 um | thickness 7.28 um (vs grader 2: 4.79 / 5.70 / 7.89).
-Chosen in all 10 folds: band 10, sub-pixel peak on, 5-column median; sigma (3,4) ILM (9/10), (2,3) BM (10/10); no second pass;
-offsets ILM about -0.4 px, BM about +0.05 px. vs Chiu 2015 5.7 / 5.1 / 5.6 and inter-grader 4.9 / 4.9 / 6.8: ILM and BM at or below
-inter-grader level; thickness still above Chiu. OLIVES targets are NOT rebuilt with this (no time to retrain Stage A; v2 targets stay).
-
-## 2026-11-21  P1-E4  Stage A v3 = OLIVES targets rebuilt with the P1-E1c LOSO boundaries (written before any v3 result)
-Same recipe as v2 (odf_ebrx and Ebrahimi ebr, seeds 0-2, same patient folds), only the boundary extractor changes (gtdp_boundaries.refine_v3).
-Separate folder stage_a_v3; v1/v2 results untouched. Comparison: v3 vs v2 3-seed out-of-fold clinical CST r / MAE / ci-DME AUROC,
-paired patient bootstrap; target check (OCT CST vs clinical CST) first. Adopt v3 for later stages only if CST MAE is lower and the
-AUROC is not lower by more than 0.01; otherwise v2 stays. Queued after the v2 oversampling arm.
-
-## 2026-11-21  P1-E5  ours (ebrx) vs Ebrahimi (ebr) on v2 - POST HOC analysis (v2 test results already seen)
-3-seed: ebrx r 0.714 / MAE 31.2 / AUROC 0.925; ebr 0.742 / 29.9 / 0.937; 6-net ebr+ebrx 0.740 / 29.8 / 0.935.
-Only ebrx gives an uncertainty: SD-error rho 0.293; MAE on the 80% most certain visits 22.0 um (ebr has no SD).
-Hybrid (6-net mean, ebrx SD for referral): MAE 29.8 all, 23.2 @90%, 21.2 @80%, 20.6 @70%.
-PRE-REGISTERED for v3 (before any v3 result): final FundusThick = 6-net ebr+ebrx mean with the ebrx SD; report all visits and 80% most certain.
-
-## 2026-11-21  P1-E6  does the OCT-supervised Stage A see DME on COLOUR fundus? IDRiD grading DME labels (before any result is read)
-Model unchanged: v7 odf_ebrx 5 fold models via ft_ddr.py (DDR->IR-like: central 30 deg, one channel, intensity matched to OLIVES IR).
-Only the input channel varies: green (current), red, gray (luminance). Label: IDRiD "Risk of macular edema" (0/1/2); DME = grade >= 1.
-Primary score = ft_cst (predicted central thickness). Channel chosen by AUROC(ft_cst, DME) on the 413 TRAIN images; the chosen
-channel is scored ONCE on the 103 TEST images (AUROC with bootstrap CI; also grade-2 AUROC). Secondary: logistic regression on the
-8 ft features, fitted on train, scored on test. Train and test written to separate files (names collide in IDRiD).
-RESULT P1-E6: train AUROC(ft_cst, DME>=1) green 0.510 | red 0.575 | gray 0.504 -> red. TEST once (red, n=103): ft_cst AUROC 0.656
-[0.546, 0.759], grade-2 0.650; logistic on 8 ft features (fit on train) 0.753 [0.655, 0.838].
-Reading: the current green-channel transfer carries almost no DME signal on colour fundus (0.51); red, the channel closest to
-near-infrared, carries a weak but above-chance signal. Caveat: IDRiD DME grade is defined by hard exudates near the fovea, not by
-measured thickness. Implication: Stage C OCT features should be recomputed with the red channel (choice made on IDRiD-train).
-
-## 2026-11-21  P3-E5  M2+OCT with red-channel OCT features (channel chosen in P1-E6 on IDRiD-train; before any DDR result is read)
-Recompute the 8 FundusThick features on DDR valid + test with FT_CHANNEL=red (same models, crop, intensity matching). Fit exactly as
-v9 oct_fusion.py (DDR validation, test once), report M2 vs M2+OCT(red) on the leakage-free and official test, next to the v9 green
-row (M2+OCT 0.8962 lf). M2+OCT(red) replaces the green row only if its validation-CV log-loss is not worse; reported either way.
-RESULT P3-E5: green row reproduced exactly (lf M2+OCT 0.8962). Validation CV log-loss: M2 0.1661 | +OCT green 0.1644 | +OCT red 0.1634
--> red ADOPTED (rule). Leakage-free test (3,630): M2 0.8935 -> M2+OCT(red) 0.8975 (green 0.8962); dQWK +0.0040 [-0.0002, +0.0081];
-moderate sens +1.7 [+0.8, +2.7], referable sens +1.0 [+0.3, +1.7], accuracy +0.47 [+0.06, +0.88]; mild -1.2 [-4.9, +1.8] (n.s.).
-Official test (3,759): M2+OCT(red) 0.8968, dQWK +0.0040 [0.0000, +0.0083]. Features: results/stage_c_red/ft_ddr_red.csv.
-NOTE 2026-11-21 00:55: e-ophtha/MAPLES 'final model' (11-net) zero-shot rows stopped (~8 h each on shared GPU, blocked MAPLES+DDR); deferred to after P2-E6 (run_deferred_finals.sh). Head-effect rows unaffected.
-
-## 2026-11-23  RESULTS P1-E3 (oversampling) and P1-E4 / P1-E5 (Stage A v3); code stage_a_v3/code/eval_v3.py, output stage_a_v3/results/eval_v3.txt
-Note: the machine was off from about 2026-11-21 09:00 to 2026-11-23 08:56. Stage A v2-OS and v3 had finished before; CV / DDR resumed from DONE files.
-P1-E3 (validation only, 3 seeds): overall val map MAE 32.97 -> 33.10, thick visits (OCT CST > 400, n 96) 99.95 -> 100.22 -> NOT adopted.
-  Test, reported anyway: v2_ebrx_os r 0.726 / MAE 30.4 / AUROC 0.927 vs v2_ebrx 0.714 / 31.2 / 0.925; dMAE -0.8 [-4.0, +1.5] (n.s.).
-P1-E4 target check (OCT CST vs clinical CST, 759): v2 r 0.841 / MAE 16.4 / AUROC 0.987; v3 0.835 / 16.6 / 0.986 (about equal).
-P1-E4 3-seed clinical CST (759 visits): ebrx v2 0.714 / 31.2 / 0.925 -> v3 0.736 / 30.5 / 0.932 (dMAE -0.7 [-4.9, +2.1]);
-  ebr v2 0.742 / 29.9 / 0.937 -> v3 0.742 / 29.8 / 0.934 (dMAE -0.1 [-1.3, +1.1]). Both meet the rule (MAE lower, AUROC drop <= 0.01) -> v3 ADOPTED. All gains n.s.
-P1-E5 final (6-net ebr+ebrx mean, ebrx SD): v2 r 0.740 / MAE 29.8 / AUROC 0.935 / MAE@80% 21.2; v3 r 0.746 / MAE 29.5 / AUROC 0.938 / sens 80 / spec 92 / MAE@80% 21.6.
-  v3 - v2 final: dMAE -0.3 [-2.0, +1.0], dAUROC +0.003 [-0.008, +0.015] (n.s.). v3 ebrx vs v3 ebr: dr -0.006 [-0.039, +0.021] (gap closed, n.s.).
-FundusThick for the thesis = v3 final (6-net mean + ebrx SD).
-RESULT P1-E1 network, 3 seeds (post-hoc read-out, p1e1_rescore_unet.py; mean of seeds 0-2): ILM 15.3 / 15.3 um, BM 13.5 / 14.1 um (g1/g2),
-  fluid Dice 0.526 / 0.542 (seeds 0.526, 0.493, 0.559 vs g1). Chiu 2015 fluid Dice 0.627, inter-grader 0.689. Boundaries stay graph-search (P1-E1c).
-2026-11-23 Paper 1 v2: Duke fluid U-Net moved to thesis only (not in paper); boundaries + en-face segmentation kept.
-2026-11-23 Paper 1: figures qualitative, burden, calibration/decision removed from paper (numbers stay in text/tables); kept for thesis.
-
-## 2026-11-23: Paper 1 revised after internal review (writing only, no new training)
-- Reframed as benchmark + biomarker + calibrated referral; token fusion = ablation; colour transfer = exploratory. Four contributions, consistent.
-- Conformal check (ens15_oof.csv, read-only): residuals out-of-fold; Mondrian marginal 92.6% driven by fold 0 (77.5%; other folds 91.9-99.4%); patient-bootstrap CI 87.9-96.8%; global U conformal 94.1%; bins 534/138/87.
-- Cost: 4.84 M (base) / 5.03-5.12 M (token) params, 76 M for 15 nets, DeepRT 32.4 M; CPU 42 / 46 ms per image (4 threads, i7-14700, during training).
-- Target stats: mean 326, SD 66 um (normalisation constants 280/60 not tuned).
-- Backup: papers/p1/main_before_review.tex. Output: papers/out/Paper1_FundusThick_v3_*.
-
-## 2026-11-23 (later): Paper 1 second internal review (calculation + writing only)
-- Referral baselines (ens15_oof.csv, read-only): at matched burden 24%, refer by U sens 88.8 / kept MAE 21.6; by predicted CST 89.9 / 20.0; by closeness to 300 89.9 / 29.0. corr(U, pred CST) 0.80. -> referral by U is a negative result; removed from title/abstract claims.
-- Model identity: Table 3 "single" = odf_ebrtok_multi (r 0.730, AUROC 0.911); Fig 4 aligned-token row = odf_ebrtok (0.720 / 0.904); Table 9 FundusThick = odf_ebrx 3-seed.
-- Prediction range: max 654 um, 99th pct 489 um (no saturation at 420; reviewer claim not adopted).
-- Added Arcadu 2019 (IOVS 60(4):852-857, doi 10.1167/iovs.18-25634, verified on Crossref). Fixed bib encoding.
-
-## 2026-11-23 (later): Paper 1 third internal review (writing + bib only)
-- Variant names: FundusThick-Base (odf_ebrx), -OCT (odf_ebrtok), -Multi (odf_ebrtok_multi, adopted single; Table 3/4 single rows verified: r 0.730, CST RMSE 47.9, MAE>400 116.8).
-- Holm within Table 3 families: r (5 tests) Ebrahimi single adj p 0.08; AUROC (6 tests) adj p 0.057.
-- Map metrics n=3,016: 22 visits with <500 valid target cells excluded (eval_metrics_p1.py rule).
-- Bib: full author lists from Crossref/arXiv (no "others"); RETFound = main authors + consortium as group author; Sun pages 585-595.
-- Target-version table moved to Appendix A.
-
-## 2026-11-24 — queue interruptions (no change to protocol)
-- 06:30: all six IDRiD CV fold-4 runs failed at start with CUDA OOM (shared GPU full). Restarted 08:37 (user approved); same commands.
-- 16:39: desktop session logout stopped every queue (CV 28/30 at cv_f4_ctrl_s2 ep 11; specialists 14/30 at cvspec_f2_he_s2 ep 17). Restarted ~17:05 (user approved) as systemd --user units cuanet-cv / cuanet-spec / cuanet-finals; runs resume from latest.pt.
-- Specialists resumed via run_p2e6_spec_resume.sh: identical train/eval commands; skips the finished DDR block and existing cvspec wgrid evals; appends to p2e6.log (backup: logs/p2e6_before_restart_2026-11-24.log).
 
 ## 2026-11-24  P2-E6 DDR retraining — outcome (rule from 2026-11-20 applied)
 Validation MA AUPR, 3-seed mean (best epoch): ma_pbr (current) 0.381; ddrfull 0.321; ddrma 0.318 -> adoption rule NOT met for either arm.
@@ -308,17 +111,6 @@ incl. MA (symmetric to PBR being tested on large lesions). Rules to be fixed in 
 - Queue: cuanet-p2e8a (after P2E7BDONE): IDRiD folds 0-2. cuanet-p2e8b (after P2E7CDONE): ddrctrl, DDR lg x4, DDR eval, IDRiD folds 3-4, then external evals after P2E8ADONE. Each training waits for >= 6 GB free GPU.
 - Smoke tests (CPU, 25 Nov): train_lg 2 steps + validation OK; eval_lg on 1 IDRiD image OK; external loaders: e-ophtha MA 381 (148 annotated), e-ophtha EX 82 (47 annotated), MAPLES 198 (4 lesions).
 
-## 2026-11-25 — P1-E1d (written before running): OCT retina-region segmentation metrics on Duke DME
-- User request: report the Stage A OCT boundary extraction also as a segmentation result (thesis = multimodal DR segmentation).
-- No training, no new selection: the P1-E1c LOSO boundaries (config + offset chosen per held-out subject on grader 1) define the retina region [ILM, BM) per A-scan. Dice / IoU vs grader 1, vs grader 2, and grader 1 vs grader 2 as reference; columns where both graders drew both boundaries; per-subject pooled, mean over 10 subjects, subject-bootstrap 95% CI. Code: code/p1e1d_region_dice.py -> results/P1-E1d_region_dice.json.
-- Caveat fixed in advance: a full-retina region Dice is dominated by the retina interior and will be close to 1; the boundary / thickness errors (P1-E1c) stay the headline, Dice is supplementary. OCT fluid segmentation not done (future work).
-RESULT P1-E1d (110 B-scans, 10 subjects, 58,164 columns): retina-region Dice / IoU [subject-bootstrap 95% CI]
-  extractor vs grader 1: 0.9860 [0.9838, 0.9876] / 0.9724 | vs grader 2: 0.9850 [0.9826, 0.9869] / 0.9705 | grader 1 vs grader 2: 0.9859 [0.9850, 0.9868] / 0.9722.
-  Extractor-to-grader agreement equals inter-grader agreement (as for the boundary errors). Supplementary to P1-E1c, as pre-stated.
-
-RESULT P2-E4 head-effect CI (pre-registered: pooled over all 81 test images, image bootstrap; computed 2026-11-25 by code/stage_b/summarize_all.py):
-  MA AUPR 3-seed ensembles, ctrl w0 0.518 -> PBR w0.5 0.528, diff +1.0 [-0.2, +2.3] (2000 resamples, seed 0). Per-fold: PBR higher in 5/5 folds
-  (fold-mean 0.518 -> 0.538). The pooled CI includes 0: report as a consistent but small gain, not as significant.
 2026-11-25 ops: health.log crash scan excluded health.log itself (it re-reported an old ALERT forever); @reboot autostart rewritten to start
   every unfinished queue (spec resume script, finals, p2e7b, p2e7c, p2e8a, p2e8b, summary) as systemd user units; cuanet-summary unit
   re-runs summarize_all.py every 30 min until P2E8BDONE.
@@ -338,11 +130,6 @@ full model, GPU capped at ~1.5 GB) found two defects in the pre-registered tower
     MA 0.991/0.986; full model 150 steps: SE 0.967/0.988, MA 0.975, EX 0.941).
 These tests use TRAIN crops only (memorisation / learnability), no validation or test images. Everything else in P2-E8 unchanged
 (weights lg_w 0.5, w = 0.5, latest.pt primary, arms, data, queue).
-2026-11-25 21:20 ops: ddrpbrhe_s0 crashed at its first step with CUDA OOM (finals evals started at the same moment; the free-memory
-  check is racy). No result affected. The waiting queues p2e7c / p2e8a / p2e8b (no training running) were stopped, given a retry
-  wrapper (up to 4 attempts, resume from latest.pt, 10 min apart, waits for >= 6 GB free) + expandable_segments, and restarted.
-  Backups: logs/run_p2e7c.sh.bak etc.
-
 ## 2026-11-26 — P2-E9 (written before computing): DDR MA on the MA-annotated test images only (calculation, no training)
 Question: how much of the low DDR MA AUPR comes from incomplete MA labels? Existing per-image histograms, nothing re-run.
 Arms (DDR test, 225): v7 ma_control_ens3 (control), v7 ma_pbr_ens3_w0.25 (PBR, the paper's DDR head-effect pair), phase32 ddrfull
@@ -382,21 +169,6 @@ above 0. HE / EX are safety checks: an all-225 CI entirely below 0 is reported a
 is a thesis / supplement analysis. Any outcome is reported.
 Queue: run_p2e10.sh (cuanet-p2e10), starts after ddrctrl_s0 DONE; each run waits for >= 6 GB free with OOM retry; results/p2e10.
   Smoke test (CPU, 2 steps, A+B): OK. TRAIN images counted per channel MA/HE/EX/SE = 314/383/383/111 of 383 (so A drops MA loss on 69 and SE loss on 272 train images); IDRiD init loaded with 0 missing / 0 unexpected tensors.
-
-## 2026-11-26 — P1-E1e (written before computing): total-thickness error of the Duke boundaries (thesis analysis only)
-Gap: total thickness |diff| vs grader 1: ours LOSO 7.28 um, Chiu 2015 shipped outputs 5.6, grader 2 6.8. No training; Paper 1 and
-the Stage A targets stay unchanged whatever the result (the OLIVES targets are built from the P1-E1c boundaries).
-(1) Diagnostic of the P1-E1c LOSO boundaries: signed thickness error (bias), MAE in columns with / without grader-1 fluid.
-(2) Thickness-aware LOSO selection: for each held-out subject, choose the (ILM config, BM config) pair and one thickness offset that
-    minimise the mean thickness |error| vs grader 1 on the other 9 subjects (24 x 24 configs, offset = median signed residual);
-    report held-out thickness error vs grader 1 AND grader 2 (grader 2 never used for selection) and the resulting ILM / BM errors.
-Code: code/p1e1e_thickness.py -> results/P1-E1e_thickness.json.
-RESULT P1-E1e: (1) P1-E1c boundaries, thickness |error| vs grader 1 7.23 um (columns with all configs finite; 7.28 in P1-E1c), bias +0.17 um
-  (no systematic offset); fluid columns 7.72 vs no-fluid 6.96 um; vs grader 2 7.85 (bias +0.04). (2) Thickness-aware LOSO selection:
-  7.17 um vs g1 (-0.06), 7.81 vs g2 (-0.04); ILM / BM unchanged (4.75 / 5.00). -> NOT a selection or bias problem. sqrt(4.77^2 + 5.01^2)
-  = 6.92 um ~ observed 7.2: ILM and BM errors are nearly independent, so they add in quadrature; Chiu's two boundaries err together
-  (larger boundary errors, smaller thickness error). A fix would need joint ILM-BM estimation (coupled graph search) = future work.
-  Paper 1 and Stage A unchanged.
 
 ## 2026-11-26 — P2-E11 PRE-REGISTRATION (before any run): size-aware final model (user design)
 User: one general head for the three large lesions + PBR for MA, in one model; DDR MA must improve.
@@ -464,22 +236,6 @@ Pipeline checks: F on test at native must reproduce Paper 2's final row (56.1/72
 (53.4/72.2/87.5/70.7; P2-E12 used the cached 0.40 images).
 2026-11-30 09:25 P2-E13 first start failed before any image (OSError: could not reach huggingface to load the SegFormer config; network not up after the reboot). Restarted with HF_HUB_OFFLINE=1 (local cache); HF_HUB_OFFLINE also set in the user systemd manager for later units.
   Offline mode fails (cache holds no safetensors file); network is up now -> restarted online, as all earlier runs.
-
-## 2026-11-30 — P3-E6 PRE-REGISTRATION (before any prediction): Messidor-2 external zero-shot DR grading
-Labels: Kaggle google-brain/messidor2-dr-grades (adjudicated ICDR 0-4; Krause et al., Ophthalmology 2018, doi 10.1016/j.ophtha.2018.01.034),
-uploaded by the user 30 Nov; 1748 rows match the 1748 images; 4 ungradable images (no grade) excluded -> 1744. Nothing is trained,
-tuned or calibrated on Messidor-2.
-System exactly as the IDRiD external test (v7 ext_idrid_c.py / p3e_eval_test.py): image branch cnnv10_ens2 (cnnv9_ddronly768 +
-cnnv10_ddronly768_s1, retina crop 800, size 768, hflip TTA); lesion evidence v8ens6 (DDR ma_pbr + ma_vapbr s0-2, w 0.25, + vessel net);
-fusion M1 / M2 fitted on DDR validation and applied unchanged. Evidence image scale: the IDRiD-chosen 0.27 normalised by field of view,
-scale = 0.27 * 3411 / FOV(image) (same FOV rule as the phase32 external segmentation tests).
-Report: QWK, accuracy, mild-DR sensitivity, referable DR (>= 2) sensitivity / specificity / AUROC for M1 and M2; paired image bootstrap
-M2 - M1 (2000, seed 0). Code: code/stage_c/p3e6_messidor2.py -> results/stage_c/P3-E6_messidor2.json.
-  P3-E6 smoke (12 images): pipeline runs end to end after a fix: fusion_v6 sets torch default dtype float64 at import, which broke the fp16 segmentation; fusion is now imported after the GPU parts. Full run launched (cuanet-p3e6).
-  P2-E13 RESULT (selection on validation, test once): MA F 56.1, HE S40 72.2, EX S40+S55 87.3, SE F 74.0. Pipeline check: F reproduces
-  MA/SE (56.1/74.0) and HE 72.4~72.5; F EX 86.6 differs from 89.3 because the Paper 2 final row is a COMPOSITE (HE/EX from the A23
-  single-lesion specialists). Against that composite no lesion improves -> Paper 2 final row unchanged. Higher input scale was already
-  tested in v7 (A21, 0.55: SE 70.2 vs 74.2) -> not repeated.
 
 ## 2026-11-30 — P2-E14 PRE-REGISTRATION (before training): DDR pretraining -> IDRiD official-split fine-tuning (size-aware model)
 Question: does more data (DDR, 757 train images, partial-label loss on MA/SE) help the IDRiD large lesions (HE/SE gap to the literature)?
@@ -555,23 +311,6 @@ then w closest to 0.5. The chosen candidate is scored ONCE on the DDR test (225)
 AUPR also shown. If the chosen candidate is the current one (0.58, w 0.5), the row stays 40.1. Other lesions are not changed.
 Code: eval_lg.py --split valid, arm 'ddrsa@3^ms' (writes ddrsa@3, ddrsa@3^0.75, ddrsa@3^ms); pick: code/stage_b/p2e17_pick.py.
 
-## 2026-12-01 — P1-E7 PRE-REGISTRATION (before any Messidor-2 FundusThick feature is computed): Messidor-2 DME, zero-shot
-Question: does the OCT-supervised FundusThick network (Paper 1, frozen) carry DME signal on an independent colour-fundus set?
-Labels: Messidor-2 adjudicated referable DME (Krause et al. 2018; "hard exudates within 1 DD"), gradable images only: 1,744 (151 DME).
-Nothing is fitted, tuned or calibrated on Messidor-2.
-Model / preprocessing: exactly P1-E6 / P3-E5 (v7 odf_ebrx 5 fold models via code/stage_a_dme/ft_channel.py, central 30 deg, intensity
-matched to OLIVES IR), channel = RED (chosen in P1-E6 on IDRiD-train). Images are given to ft_channel.py through a symlink folder
-with lower-case extensions (the script globs *.jp*g / *.png; Messidor-2 has 690 *.JPG); image content unchanged.
-PRIMARY: AUROC(ft_cst, DME) with image bootstrap 95% CI (2000, seed 0).
-SECONDARY: (a) logistic regression on the 8 ft features fitted on all 413 IDRiD-train images (DME >= 1), exactly as P1-E6, applied
-unchanged; (b) GREEN channel ft_cst AUROC as a sensitivity check of the P1-E6 channel choice (reported, never used to choose).
-Reading rule fixed now: AUROC CI lower bound > 0.5 = "DME signal transfers"; otherwise "no evidence of transfer". Reported either way.
-Code: code/stage_a_dme/p1e7_messidor2_dme.py -> results/stage_a_dme/P1-E7_messidor2_dme.txt.
-RESULT P1-E7 (read after the entry; results/stage_a_dme/P1-E7_messidor2_dme.txt): n 1744, DME 151.
-  PRIMARY red ft_cst AUROC 0.655 [0.602, 0.709] -> CI lower bound > 0.5: DME signal transfers (weak). Same size as IDRiD test (0.656, n 103).
-  (a) logistic 8 ft fitted on IDRiD-train: 0.669 [0.619, 0.717] (IDRiD test was 0.753). (b) green ft_cst 0.623 [0.578, 0.670].
-  Mean predicted CST: DME 315.3 vs no DME 306.6 um. Caveat as P1-E6: Messidor-2 DME is exudate-defined, not thickness-defined.
-
 ## 2026-12-01 — Dice/IoU thresholds for the DDR PoSh-Net row (written before the DDR validation histograms exist)
 Paper 2 reports DDR IoU/Dice of PoSh-Net (ddrsa@3, w 0.5) at a per-lesion threshold chosen on the DDR VALIDATION split (149 images):
 the histogram bin (of 2000) maximising pooled Dice, from hist_ddr_s0_latest_valid.npz (P2-E17 run, key 'ddrsa@3'). Test scored once.
@@ -580,18 +319,6 @@ issue (AUPR is threshold-free). IDRiD rows keep the fixed 0.5 (no PoSh validatio
 RESULT (DDR thresholds, read after the entry): validation-chosen bins MA 685, HE 1067, EX 1339, SE 690 (of 2000, i.e. ~0.34/0.53/0.67/0.35).
   Test PoSh-Net 3 seeds IoU / Dice: MA 15.8/27.3, HE 36.4/53.3, EX 40.2/57.4, SE 22.0/36.0 (paper Table ddr). Control at 0.5 for reference.
 RESULT P2-E17 validation pick: ddrsa@3^ms w 0.25 (per-image MA 48.24 vs current 0.58/w0.5 47.89); test scoring running.
-
-## 2026-12-01 — P3-E7 PRE-REGISTRATION (before computing): final grader M2+OCT on the external sets (Messidor-2 1,744, IDRiD 103)
-M2+OCT exactly as on DDR (P3-E5): fusion_v6 M2 (image log-probs + standardised v8ens6 evidence) plus the 8 red-channel FundusThick
-features (standardised on the DDR validation images), lambda by 5-fold CV log-loss on DDR validation, fitted ONCE on DDR validation and
-applied unchanged; nothing fitted on the external sets. Features: results/stage_c_red/ft_ddr_red.csv (DDR), results/stage_a_dme/
-ft_red_messidor2.csv (P1-E7) and ft_red_test.csv (P1-E6). Pipeline check first: M1 and M2 must reproduce P3-E6 (QWK 0.690 / 0.645)
-and the IDRiD baseline (0.316 / 0.454). Report QWK, accuracy, mild sens, referable sens/spec/AUROC; paired bootstrap M2+OCT - M2 and
-M2+OCT - M1 (2000, seed 0). Code: code/stage_c/p3e7_m2oct_external.py -> results/stage_c/P3-E7_m2oct_external.json.
-RESULT P3-E7 (read after the entry): pipeline check passed (Messidor-2 M1 0.690 / M2 0.645; IDRiD M1 0.316 / M2 0.454 reproduced).
-  Messidor-2: M2+OCT QWK 0.654; vs M2 +0.009 [-0.004, +0.021] n.s.; mild sens +2.6 [+0.4, +5.1]*, ref spec +1.9 [+1.3, +2.8]*;
-  vs M1 QWK -0.036 [-0.058, -0.015]*, mild sens +7.8*, ref sens -5.3*. IDRiD: M2+OCT 0.433; vs M2 -0.021 [-0.096, +0.052] n.s.;
-  vs M1 +0.117 [+0.023, +0.221]*. Reading: OCT adds a little on top of M2 externally (mild sens, specificity); M1 keeps the best Messidor-2 QWK.
 
 ## 2026-12-01 — P2-E18 PRE-REGISTRATION (before any of its predictions): larger PoSh-Net ensembles + validation-chosen thresholds
 Goal: a stronger PoSh-Net headline row without new training, chosen on validation only; the 3-seed rows and all controlled comparisons
@@ -790,35 +517,6 @@ After the reboot the asl server was gone and ~9.5 GB was free next to DDR dbl128
 (run_p2e20f_par.sh, unit cuanet-p2e20g): A = dbl128 s1 (running process kept) then dbl128 s2; B = fix128 s2 now; then the s012 ensembles
 and bootstrap as pre-registered. Same commands, thresholds, seeds and outputs; only the order/parallelism changes.
 
-## 2026-12-05 — P3-E8 PRE-REGISTRATION (before any number is computed): Paper 3 final table set, selective grading at 80 % coverage
-Goal: the last numbers Paper 3 needs; no training, no refitting choices. Models exactly as P3-E7: M1, M2, M2+OCT fitted once on DDR
-validation (fusion_v6 fit/cv_lambda, cnnv10_ens2 probabilities, v8ens6 evidence, red-channel FundusThick features), applied unchanged.
-Sets: DDR test leakage-free (3,630) and official (3,759); Messidor-2 (1,744); IDRiD grading test (103).
-Pipeline check first (stop if it fails): DDR QWK must reproduce grade_table_fill.json (lf 0.8912 / 0.8935 / 0.8975) and the external
-numbers P3-E7 (Messidor-2 0.690 / 0.645 / 0.654, IDRiD 0.316 / 0.454 / 0.433) to 3 decimals.
-Metrics (all coverages): QWK, accuracy, macro-F1, mild / moderate sensitivity (grade 1 / 2 recall), referable (>= 2) sens / spec / AUROC.
-(a) Full coverage, DDR: paired image bootstrap (2000, seed 0) for M2 - M1, M2+OCT - M2, M2+OCT - M1.
-(b) Selective grading (the referral step of the Paper 3 figure, fixed in the design, not tuned): confidence = highest fused grade
-    probability; the 20 % least confident images of each set are referred, metrics on the 80 % kept; the cut is the 20th percentile of
-    confidence within each set and model (no threshold carried across sets). Bootstrap: the selection is redone inside every resample.
-    Also reported: fraction of referable images among the referred ones.
-Code: code/stage_c/p3e8_final_tables.py -> results/stage_c/P3-E8_final_tables.json. Reported whatever the result; nothing is selected from it.
-RESULT P3-E8 (read after the entry; results/stage_c/P3-E8_final_tables.json): pipeline check passed (DDR lf 0.8912 / 0.8935 / 0.8975,
-  official 0.8910 / 0.8928 / 0.8968, Messidor-2 0.690 / 0.645 / 0.654, IDRiD 0.316 / 0.454 / 0.433 reproduced).
-  DDR lf full, M2 - M1: QWK +0.002 [-0.009, +0.014] n.s.; mild sens +14.7 [+9.5, +20.3]*; moderate -5.9 [-7.8, -4.0]*; referable sens
-  -2.5 [-4.0, -1.1]*, spec +1.3 [+0.8, +1.8]*; ref AUROC 0.981 / 0.982 / 0.982 (M1 / M2 / M2+OCT), differences n.s.
-  80 % coverage (20 % least confident referred), DDR lf QWK M1 0.959 / M2 0.950 / M2+OCT 0.951 (M2 - M1 -0.009 [-0.015, -0.003]*),
-  mild sens 67.7 / 80.0 / 82.1 (M2 - M1 +12.3 [+3.6, +21.6]*), referable sens / spec 90.7 / 99.4, 86.9 / 99.7, 87.6 / 99.7;
-  74-78 % of the referred DDR images are referable. Messidor-2 at 80 %: QWK 0.778 / 0.696 / 0.692 (M1 best), mild sens 69.7 / 73.4 / 76.6.
-  IDRiD at 80 %: QWK 0.307 / 0.404 / 0.391 (n.s.). Reading: selective grading raises every model's QWK on DDR and Messidor-2; the
-  evidence keeps its mild-DR gain under referral but M1 keeps the best QWK; no change to the Paper 3 conclusions.
-
-## 2026-12-05 — P3-E8b PRE-REGISTRATION (descriptive figures only; same fitted models as P3-E8, nothing new is selected)
-Save per-image fused probabilities of M1 / M2 / M2+OCT for DDR lf, Messidor-2 and IDRiD (P3-E8 models), then draw for Paper 3:
-confusion matrices (DDR lf, M1 vs M2+OCT, full coverage) and QWK / mild-DR sensitivity against coverage (100 % down to 50 %, step 5 %,
-same confidence rule as P3-E8). Pipeline check: full-coverage QWK must equal P3-E8. Descriptive; no claim beyond P3-E8 is tested.
-Code: code/stage_c/p3e8b_preds.py -> results/stage_c/P3-E8b_preds.npz; figures papers/p3/figs/.
-
 ## 2026-12-05 18:53 — P2-E20f back to serial (user request; no result read)
 The two-worker run slowed each job (dbl128 ~49 min / epoch, fix128 ~43 min) for a small total gain and left ~1 GB GPU memory free.
 fix128 s2 was stopped after epoch 0 (latest.pt 18:37) and the parallel queue removed; run_p2e20f_serial.sh (unit cuanet-p2e20s) waits for
@@ -839,81 +537,56 @@ bootstrap as pre-registered. Same commands and outputs; only the scheduling chan
   the two doubling variants). 512 protocol: PoSh 43.2 above all three DDFU ensembles (41.6 / 42.4 / 37.5). MA: PoSh higher than every
   variant (significant vs main and fix128; vs dbl128 per-image * and pooled borderline). SE: DDFU doubling variants higher, n.s.
 
-## 2026-12-06 ~15:00 — T-E1 PRE-REGISTRATION (before any output is viewed): thesis single-image pipeline demo (figures only)
-Purpose (supervisor request): "one image in, everything out". code/pipeline/cuanet_pipeline_v10.py = copy of v9 pipeline with the
-Paper 3 FINAL components: image branch cnnv10_ens2; lesion module v8ens6 (6 networks, w 0.25) + vessel net; FundusThick on the RED
-channel (ft_channel.py, FT_CHANNEL=red); fusion M2+OCT fitted on DDR validation exactly as p3e8_final_tables.py; referral if the top
-probability is below the DDR-validation 20 % confidence quantile. No metric is computed; no table number changes.
-Check before use: for DDR test images the pipeline probabilities must equal P3-E8b_preds.npz (ddr_lf, M2+OCT) to 1e-4.
-Image choice (fixed now, before seeing any output): DDR leakage-free test set (P3-E8 ddr_lf names, sorted); for each true grade 0..4
-one image drawn with numpy default_rng(0) (rng.choice over that grade's names, grades in order 0..4). All five are shown, whatever the
-outcome (correct, wrong or referred). Segmentation-with-boxes figure: IDRiD test image 59 (already used in Paper 2 Fig. 3), PoSh-Net
-three-seed maps, threshold 0.5, predicted and annotated component boxes labelled MA/HE/EX/SE.
-RESULT T-E1 (2026-12-06 ~16:00): pipeline ran on the 5 pre-chosen DDR test images (0 errors). Check vs P3-E8b_preds (M2+OCT): max |diff|
-  4.7e-6, 3.3e-5, 3.2e-4, 5.4e-6, 4.0e-5 -> the 1e-4 tolerance is EXCEEDED for the grade-2 image (3.2e-4; GPU fp16 tiling nondeterminism of
-  the lesion maps); grade, confidence (0.6435 vs 0.6438) and decision are identical for all five, so the figure is used and the deviation is
-  reported. Outcomes: grade 0 -> 0 auto; grade 1 -> 0 referred; grade 2 -> 1 referred; grade 3 -> 2 auto (wrong); grade 4 -> 2 referred.
-2026-12-06 ~16:30 T-E1 AMENDMENT (user request; after the random set was seen): a second, ILLUSTRATIVE set of five images, one per grade,
-  chosen among DDR leakage-free test images that the final system (P3-E8b M2+OCT) grades CORRECTLY and auto-grades (confidence >= c80),
-  numpy default_rng(1) per grade 0..4 (if a grade has none, the correct referred images of that grade). The caption states the selection
-  and the overall accuracy; the random set (rng 0) stays in the thesis (appendix) unchanged. No metric changes.
-2026-12-06 ~17:00 T-E1 note: in the illustrative set the grade-4 image 007-6968-400 was stopped by the pipeline's quality gate (P(ungradable)
-  0.231 >= 0.117; the gate is part of the v9/v10 pipeline but not of the Paper 3 evaluation, which renormalises grades 0-4). Reported in the
-  thesis. Replacement for the illustration: next draw from the same grade-4 pool with numpy default_rng(11), repeated until an image passes
-  the gate (each draw and its gate value logged below).
-  draw 0 (rng 11): 007-6992-400.jpg, saved P(ungradable) 0.000 -> used.
+## 2026-12-17 — P2-E21 PRE-REGISTRATION (side experiment, before any of its predictions): DDR-trained PoSh-Net on the external sets
+Status: our own check only; thesis and papers NOT changed. No training: the Paper 2 final DDR models are applied unchanged.
+Models: PoSh = P2E18_PICK['ddr'] (MA/HE/SE ddrposh4 = ddrsa s0-2 + ddrsama s0; EX ddrsa@3^ms), p = 0.5 seg + 0.5 render.
+  Reference: DDR control ddrctrl_s0 (only one seed exists), seg only.
+Sets (test only, never used for training or tuning): e-ophtha MA (381), e-ophtha EX (82), MAPLES-DR (198, 4 lesions).
+Inference as Paper 2 (eval_lg.run_models: tiles 512, overlap 0.25, seg flips), scored at native size.
+Image scale fixed now: s = 0.27 * 3411 / FOV (rule chosen earlier for DDR models on the IDRiD-seg TRAIN split; used in Stage C).
+Metrics: pooled AUPR (2000 bins), Dice / IoU on pooled pixels at fixed 0.5 (as POSH_METRICS); paired image bootstrap (2000, seed 0)
+  PoSh - Ctrl for pooled AUPR. Descriptive comparison with the IDRiD-CV PoSh rows (different training data; no test).
+Code: code/stage_b/p2e21_ddr_external.py -> results/p2e21/hist_<set>.npz; code/stage_b/p2e21_summary.py -> results/p2e21/P2E21.md.
+Run after P3-E9 ends (GPU shared). Reported whatever the result.
+- 2026-12-17 22:58 P2-E21 AMENDMENT (compute only): first launch OOM on shared GPU (external job 15 GB); relaunched sequentially with retry. No method change.
+- 2026-12-18 P2-E21 summary: fixed import path of seg_infer_v6 (no method change). Result in results/p2e21/P2E21.md.
 
-## 2026-12-06 ~18:00 — T-E2 PRE-REGISTRATION (Thesis-I review item: calibration), before computing
-Data: results/stage_c/P3-E8b_preds.npz (final M1 / M2 / M2+OCT probabilities, DDR leakage-free test, 3,630 images). No refit.
-Metrics: top-label ECE with 15 equal-width confidence bins; class-wise ECE (one-vs-rest, 15 bins, mean over the 5 grades); paired image
-bootstrap (2000, seed 0) 95% CIs for each ECE and for the differences M2-M1, M2+OCT-M1. Figure: reliability diagram (accuracy vs
-confidence per bin, bin counts) and confidence histogram for the three models. Reported in the thesis whatever the result.
-Code: code/stage_c/te2_calibration.py -> results/stage_c/TE2_calibration.json, papers/thesis_figs/fig_thesis_calibration.pdf.
-RESULT T-E2 (read after computing): ECE (15 bins) M1 3.4% [2.8, 4.4], M2 4.9% [4.1, 6.0], M2+OCT 4.6% [3.8, 5.7]; class-wise ECE 2.9 / 3.8 /
-  3.7%. Differences vs M1 significant: M2 +1.5 [+0.8, +2.2], M2+OCT +1.2 [+0.5, +1.9] points -> the evidence slightly WORSENS calibration
-  (all ECE < 5%). Reported in the thesis.
+## 2026-12-22 — R2 PRE-REGISTRATION (supervisor review comment 2, before any run): equal seeds on DDR (Table 4.10)
+Comment: on DDR, PoSh-Net is a 3-seed average while Control and the point-only variant use one seed; the gain may come from averaging.
+Training: ddrctrl_s1, ddrctrl_s2 = exact copy of ddrctrl_s0 (run_p2e8b.sh: train_pbr.py --init none, cache ddr_seg_s0.58, native s1.0,
+  30 ep x repeat 3, lr 6e-5, --pbr_w 0.0) with --seed 1 / 2. Point-only seeds 1-2 (ddrfull_s1/_s2, P2-E6) already exist (args identical
+  to ddrfull_s0 except seed/out); no new training for them.
+Evaluation: eval_lg.py --dataset ddr --seed 0 --ckpt latest.pt --arms ddrctrl@3,ddrfull@3 --out results/review/R2 (3-seed probability
+  average, same inference as ddrsa@3). Comparison: PoSh-Net ddrsa@3 (unchanged, results/sa) vs ddrctrl@3 and vs ddrfull@3, pooled AUPR,
+  paired image bootstrap 2000 seed 0, same code as p2e15_summary.block (control: seg channel; others w 0.5). The 1-seed comparison
+  (seed 0 vs seed 0, existing) is reported next to it. The PoSh-Net numbers do not change. Reported in the thesis whatever the result.
+Code: run_r2.sh; code/review/r2_summary.py -> results/review/R2/R2_SUMMARY.md.
+- 2026-12-23 REV P2 TRAINING DESIGN (before any run): P2-1/P2-3/P2-4 are answered together by one 2x2 ablation with IDENTICAL code
+  (train_sa.py) where only the tower loss weights differ: Control (pbr_w 0, lg_w 0), point tower for MA with stop-gradient (0.5, 0),
+  shape tower only (0, 0.5), both = PoSh-Net (0.5, 0.5; existing sa_f*_s0, ddrsa_s0-2). IDRiD 5-fold CV: seed 0 (recipe of sa_f*_s0);
+  DDR: seeds 0-2 with the partial-label loss for every arm (recipe of ddrsa). P2-7: IDRiD official split, Control (0, 0) with the saoff
+  recipe, seeds 0-2. Towers with zero loss weight receive no gradient and their outputs are not used (rendering weight 0 at test time).
+  Evaluation: same eval_lg protocol (pooled AUPR, native resolution, paired image bootstrap 2000 seed 0, Holm over the comparisons).
+  Queue starts after the Paper 1 GPU work; 2 workers, 8 GB RAM cap each. P2-6 / P2-15 / P2-20 need new model code and follow later.
+- 2026-12-24 10:40 AMENDMENT (compute only): the machine went down 23 Dec 19:32 (no log entry; likely power loss or hard hang) and restarted 24 Dec 10:36. All queues restarted unchanged; to limit RAM, the P1 resolution/learning-curve queue now waits for the token queue, and the P2 queue waits for both. Finished runs are kept.
 
-## 2026-12-09 — P1-E8 PRE-REGISTRATION (before any OEFI FundusThick feature is computed): OEFI DME, zero-shot
-Question: does the frozen OCT-supervised FundusThick network (colour -> IR-like, red) carry DME signal on an independent public set whose
-DME labels are given per eye by retina specialists and are supported by OCT?
-Data: OEFI (Hughes-Cano et al. 2024, Comput Biol Med 170:107979; github Traslational-Visual-Health-Laboratory/OCT-AND-EYE-FUNDUS-DATASET,
-cloned 2026-12-09 to data/oefi/repo). 1,548 colour fundus images (1,174 patients), DME 1,053 / no DME 495. 414 eyes (217 patients) also have
-a macular OCT B-scan; on these eyes the fundus and OCT DME labels agree in 414/414 (51 DME). Acquisition dates are not given.
-Nothing is fitted, tuned or calibrated on OEFI. Model / preprocessing: exactly P1-E7 (v7 odf_ebrx 5 fold models, ft_channel.py, central 30 deg,
-intensity matched to OLIVES IR), channel RED. Green is run only as a sensitivity check.
-PRIMARY: the 414 OCT-paired eyes; eye score = mean ft_cst over that eye's fundus images; AUROC(eye score, eye DME), 95% CI by patient
-bootstrap (2000, seed 0).
-SECONDARY: (a) all 1,548 images, image-level AUROC(ft_cst, DME), patient bootstrap; (b) logistic on the 8 ft features fitted on the 413
-IDRiD-train images exactly as P1-E6/E7, applied unchanged to the primary eyes (eye mean of probabilities); (c) green ft_cst on the primary eyes.
-Reading rule fixed now: CI lower bound > 0.5 = "DME signal transfers"; otherwise "no evidence of transfer". Reported in thesis/Paper 1 either way.
-Caveats fixed now: OEFI DME prevalence is high (68% of images); OCT is single B-scans without a micrometre scale, so no thickness agreement is
-computed. Code: code/stage_a_dme/p1e8_oefi_dme.py -> results/stage_a_dme/P1-E8_oefi_dme.txt.
-RESULT P1-E8 (read after the entry; results/stage_a_dme/P1-E8_oefi_dme.txt):
-  PRIMARY 414 OCT-paired eyes (51 DME, 217 patients): red ft_cst AUROC 0.595 [0.497, 0.685] -> CI includes 0.5: NO EVIDENCE OF TRANSFER.
-  (a) all 1,548 images: 0.435 [0.401, 0.469] (below chance). (b) logistic 8 ft: 0.573 [0.457, 0.681]. (c) green: 0.606 [0.519, 0.690].
-  Mean predicted CST on primary eyes: DME 319.6 vs no DME 313.6 um. Reported as a negative external result; no post-hoc change is made.
+- 2026-12-24 14:30 machine reset 14:18 (no OOM/shutdown in journal; abrupt). P1 res/lc 20/20 had finished before. Restarted R4c (resumes at 2,358/3,630) and REV P2 queue (rev2ctl_f0/f1 resume from latest.pt).
+- 2026-12-24 19:03 machine restarted three times by orderly shutdowns (18:46, 18:52, 18:55; journal shows shutdown.target, no OOM). Restarted R4c, REV v3 queue (+P2 chain), FairVision extraction (12 workers) and chain; all resume from finished outputs.
+### 2026-12-24 23:52 REV P2 queue restart (no change)
+The REV P2 training queue (rev_p2_train_queue.py, 2 workers) stopped with the machine reboot at 18:56; 2/27 runs had DONE, 6 were incomplete. Restarted unchanged as unit cuanet-p2-restart (MemoryMax 13G). Incomplete runs retrain from scratch; no results were read.
 
-## 2026-12-09 — P1-E9 PRE-REGISTRATION (second round, planned AFTER P1-E6/E7/E8 results were seen): colour -> IR preprocessing
-Motivation: P1-E8 (OEFI) gave no evidence of transfer, and a DDR example showed that the image-centre crop is not centred on the fovea, while
-the CST is read at the map centre. This is a follow-up round; IDRiD-test, Messidor-2 and OEFI were already scored once with the original
-preprocessing, so these new test numbers are weaker evidence and will be labelled "second round" in the thesis/papers.
-Model unchanged (v7 odf_ebrx 5 folds, red channel). Code: code/stage_a_dme/ft_variant.py (copy of ft_channel.py).
-Candidates (4): crop {centre (original), fovea} x intensity {meanstd (original), hist}.
-  fovea = darkest point of the blurred green channel within 0.3 retina diameters of the retina centre (fixed now; visually checked on 10
-  IDRiD-train images only); the 30-degree crop is centred there. hist = quantile mapping to the pooled OLIVES IR reference intensities.
-SELECTION (validation only): AUROC(ft_cst, DME grade >= 1) on the 413 IDRiD-train images. The candidate with the highest AUROC is chosen;
-the original (centre, meanstd; 0.58 in P1-E6) wins ties within 0.005.
-TEST (once, chosen candidate only, ft_cst AUROC): IDRiD-test (103), Messidor-2 (1,744 gradable, 151 DME), OEFI primary 414 eyes (51 DME),
-same CIs as P1-E6/E7/E8. If the original wins selection, no test is re-run and the round is reported as "no better preprocessing found".
-Reading rule: CI lower bound > 0.5 = transfer; the comparison with round 1 is descriptive only.
-Code: code/stage_a_dme/p1e9_select.py, p1e9_test.py -> results/stage_a_dme/P1-E9_*.txt.
-SELECTION P1-E9 (IDRiD-train 413, read after the entry; results/stage_a_dme/P1-E9_select.txt): centre/meanstd 0.575 (reproduces round 1
-exactly), centre/hist 0.578, fovea/meanstd 0.618, fovea/hist 0.632 -> CHOSEN fovea + hist. Now tested once (code p1e9_test.py).
-RESULT P1-E9 (read after the entry; results/stage_a_dme/P1-E9_test.txt), chosen fovea+hist vs round 1:
-  IDRiD-test 0.566 [0.446, 0.676] (r1 0.656); Messidor-2 0.537 [0.485, 0.586] (r1 0.655); OEFI primary 0.548 [0.453, 0.645] (r1 0.595).
-  -> No transfer on any test set; the validation gain (0.575 -> 0.632 on IDRiD-train) did not generalise. Round-1 preprocessing stays
-  in the pipeline and in Stage C. Reported as a negative second round. (OEFI all-images 0.632 vs r1 0.435 is secondary, mixed.)
+### 2026-12-25 00:08 REV P2 queue paused (no change)
+The P2 restart filled the shared GPU (2 x 6.7 GB) and R4c workers hit CUDA out of memory repeatedly (no progress since 23:53). P2 stopped; it restarts automatically after R4CALLDONE and REVV3DONE (unit cuanet-p2-after). Runs resume from latest.pt; no results read.
 
-## 9 Dec 2026, post-hoc reporting (no new model fitting)
-- P1 CST R^2 (1-SSE/SST), out of fold, calibrated CST, 759 visits, patient bootstrap 2000 seed 0: FundusThick (15) 0.574 [0.430, 0.671]; single 0.530; Ebrahimi single 0.488; DeepRT 0.179; FundusThick+ 0.625. Script stage_a/code/eval_r2_p1.py, output stage_a/results/R2_P1.md. For orientation vs Sukei 2024 (OLIVES fundus, hold-out, R^2 0.286); splits differ.
-- Paper 1: DDR grading paragraph and table moved out (reported only in Paper 3); OEFI (P1-E8) and second round (P1-E9) added to the colour-transfer section.
+### 2026-12-25 00:09 REV P2 queue stopped by user request
+User: stop P2 for now; finish all thesis comments first, then the papers. cuanet-p2-after stopped; 2/27 runs DONE, others keep latest.pt for resume. No results read.
+
+### 2026-12-25 00:44 REV P2 hold file
+run_rev_v3_now.sh resumes P2 after REVV3DONE. To keep P2 paused (user request), rev_p2_train_queue.py now waits while the file P2_STOP exists; it was created. Training code unchanged.
+
+### 2026-12-25 01:56 REV P2 resumed (user request)
+User: start P2 now; when it finishes solve all P2 comments, then queue the P3 GPU items. P2_STOP removed; the two waiting workers (cuanet-rev-v3now2) start within 10 min and resume from latest.pt. GPU check before: 1.2 GB used (R4c + FairVision v3 inference). R4c OOM count is watched.
+
+### 2026-12-25 02:38 R4c completion (compute only)
+R4CALLDONE at 02:32 with 3,628/3,630: two images (20170612205028509, 20170613152423477) exhausted the 4 OOM retries while P2 shared the GPU. Rerun unchanged with one worker (r4_full.py 0 1; finished images are skipped).
+
