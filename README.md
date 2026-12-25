@@ -33,7 +33,7 @@ worse in one (SE on DDR). Against our **reproduction of DDFU-Net** scored with t
 | `src/negative_results/` | pseudo-labelling (tested, not adopted) |
 | `scripts/` | the shell scripts that ran each experiment (seeds, folds, order) |
 | `reproductions/ddfu_net/` | **DDFU-Net reproduction**: model, training, evaluation, bootstrap, run scripts and all result files |
-| `paper/` | LaTeX source of Paper 2 (Springer Nature format), table generators and figures |
+| `tools/figures/` | Figure and table scripts of the paper (the manuscript is added after publication) |
 | `results/` | `POSH_TABLE.md`, `P2E18.md` (networks of the reported PoSh-Net, chosen on validation), `P2E19.md` (512 protocol), ... |
 | `docs/` | `protocol_log.md`, `PATHS.md` |
 
