@@ -1,6 +1,6 @@
 # PoSh-Net: point and shape representations for size-specific DR lesion segmentation (Paper 2 / Stage B of CUA-Net)
 
-> Private research repository of the MS thesis *CUA-Net: A Clinically Guided Uncertainty-Aware Network for Multimodal DR Segmentation*
+> Research repository of the MS thesis *CUA-Net: A Clinically Guided Uncertainty-Aware Network for Multimodal DR Segmentation*
 > (Sohaib Sulman, FAST-NUCES Islamabad; supervisor Dr. Akhtar Jamil, co-supervisor Mr. Atif Saeed). Part of three repositories:
 > `fundusthick` (Paper 1, Stage A), `posh-net` (Paper 2, Stage B), `cuanet-grading` (Paper 3, Stage C and the end-to-end pipeline).
 
@@ -48,7 +48,7 @@ worse in one (SE on DDR). Against our **reproduction of DDFU-Net** scored with t
 6. **Without training:** download the weights below (`idrid/`, `ddr/`, `idrid_cv/`) and run step 5.
 
 ## DDFU-Net reproduction
-`reproductions/ddfu_net/` re-implements DDFU-Net (Herrero-Tudela et al., Ann. Biomed. Eng. 2026, doi:10.1007/s10439-026-04032-w)
+`reproductions/ddfu_net/` trains DDFU-Net under the same protocol (Herrero-Tudela, Ann. Biomed. Eng. 2026, doi:10.1007/s10439-026-04032-w)
 from its published description: multi-task dense U-Net, 5 encoder / 7 decoder blocks, 512 x 512 input, Adam 1e-4, batch 2,
 early stopping on validation loss, the paper's augmentation and epoch sizes. Because the description leaves the encoder filters open,
 three variants are trained (`--arch`): 64 -> 1024 + 2048 bottleneck (main, 87.4 M), fixed 128 (Table 1 reading, 3.4 M) and
@@ -58,10 +58,10 @@ All result files are in `reproductions/ddfu_net/results/`; weights in `reproduct
 Differences to the published numbers are attributed to details the description does not specify.
 
 ## Datasets (public; download from the official sources described in these papers)
-- IDRiD (Porwal et al., Data 2018, doi:10.3390/data3030025): A. Segmentation (81 images) and B. Disease Grading
-- DDR (Li et al., Inf. Sci. 2019, doi:10.1016/j.ins.2019.06.011): lesion segmentation (757 images) and DR grading
-- e-ophtha MA / EX (Decenciere et al., IRBM 2013, doi:10.1016/j.irbm.2013.01.010)
-- MAPLES-DR (Lepetit-Aimon et al., Sci. Data 2024, doi:10.1038/s41597-024-03739-6)
+- IDRiD (Porwal, Data 2018, doi:10.3390/data3030025): A. Segmentation (81 images) and B. Disease Grading
+- DDR (Li, Inf. Sci. 2019, doi:10.1016/j.ins.2019.06.011): lesion segmentation (757 images) and DR grading
+- e-ophtha MA / EX (Decenciere, IRBM 2013, doi:10.1016/j.irbm.2013.01.010)
+- MAPLES-DR (Lepetit-Aimon, Sci. Data 2024, doi:10.1038/s41597-024-03739-6)
 
 ## Data splits
 
@@ -84,7 +84,7 @@ Paired bootstrap (2,000 resamples, seed 0); a 95 % interval that excludes zero i
 ## Notes
 - Research code: each script is one experiment and records its purpose, inputs and outputs in its header (see `FILES.md` in each folder).
 - Absolute paths: see `docs/PATHS.md` and `tools/set_paths.py`.
-- Status: private until the paper is published; all rights reserved.
+- Status: research code accompanying the papers; all rights reserved.
 
 ## Contact
 Sohaib Sulman, Department of Data Science and Artificial Intelligence, National University of Computer and Emerging Sciences (FAST-NUCES), Islamabad, Pakistan. Email: i248068@isb.nu.edu.pk
