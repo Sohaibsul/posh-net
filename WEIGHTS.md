@@ -74,3 +74,6 @@ Download everything: `huggingface-cli download sohaibsulman/posh-net --local-dir
 | `reproductions/ddfu_net/idrid_rs_main_s0.pt` | reproduced DDFU-Net (best validation loss) |
 | `reproductions/ddfu_net/idrid_rs_main_s1.pt` | reproduced DDFU-Net (best validation loss) |
 | `reproductions/ddfu_net/idrid_rs_main_s2.pt` | reproduced DDFU-Net (best validation loss) |
+
+## December 2026 revision
+All revision weights are under `revision/` in the Hugging Face repository; see `docs/revision/HF_MANIFEST_revision.tsv` (file, training run, weights used).

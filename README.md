@@ -95,7 +95,7 @@ DDR uses its official segmentation split (383 / 149 / 225), so no extra file is 
 ## Trained weights
 All final weights (and the weights of the reproduced methods) are in the private Hugging Face model repository
 **[sohaibsulman/posh-net](https://huggingface.co/sohaibsulman/posh-net)**. The full list with one line per file is in [`WEIGHTS.md`](WEIGHTS.md).
-Weights of the December 2026 revision runs (controls, U-Net backbone, final IDRiD model networks) are not yet uploaded.
+Weights of the December 2026 revision runs are in `revision/` of the same repository (ablation arms, controls, U-Net backbone and the networks of the final IDRiD model; one line per file in `revision/MANIFEST_revision.tsv`).
 
 ## Protocol
 Experiments were recorded in a dated log (`docs/protocol.md`; data, model, metric and decision rule) and results are reported
