@@ -1,0 +1,13 @@
+{
+ "w0.0": 37.24,
+ "w0.25": 37.0,
+ "w0.5": 36.58,
+ "w0.75": 35.73,
+ "w1.0": 0.03,
+ "SE_positive_images": 42,
+ "n_images": 225,
+ "SE_pixel_prevalence_pct": 0.0255,
+ "perimage_AUPR_pos_w0": 56.28,
+ "perimage_AUPR_pos_w1": 0.13,
+ "control_seg": 48.26
+}

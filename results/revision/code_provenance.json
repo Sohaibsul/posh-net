@@ -1,0 +1,110 @@
+{
+ "pinned_files": 195,
+ "main_files": 195,
+ "rows": [
+  {
+   "public_path": "src/train/train_sa.py",
+   "local": "CUA-Net-v10_phase32/code/stage_b/train_sa.py",
+   "local_sha": "13f8ac6b11e24576f94fe01fcbefa962bda9511c",
+   "pinned": "13f8ac6b11e24576f94fe01fcbefa962bda9511c",
+   "main": "13f8ac6b11e24576f94fe01fcbefa962bda9511c",
+   "same_as_pinned": true,
+   "same_as_main": true
+  },
+  {
+   "public_path": "src/models/sa_model.py",
+   "local": "CUA-Net-v10_phase32/code/stage_b/sa_model.py",
+   "local_sha": "602f270a116281da2561a33a40b6f59a441b877a",
+   "pinned": "602f270a116281da2561a33a40b6f59a441b877a",
+   "main": "602f270a116281da2561a33a40b6f59a441b877a",
+   "same_as_pinned": true,
+   "same_as_main": true
+  },
+  {
+   "public_path": "src/models/pbr_model.py",
+   "local": "CUA-Net-v10_phase32/code/stage_b/pbr_model.py",
+   "local_sha": "9cc2301c4abcf5a5e3c99a9661db2192136ebdf5",
+   "pinned": "9cc2301c4abcf5a5e3c99a9661db2192136ebdf5",
+   "main": "9cc2301c4abcf5a5e3c99a9661db2192136ebdf5",
+   "same_as_pinned": true,
+   "same_as_main": true
+  },
+  {
+   "public_path": "src/models/lg_model.py",
+   "local": "CUA-Net-v10_phase32/code/stage_b/lg_model.py",
+   "local_sha": "4da2272da3c7fa4462a46b009e68aa5336fa60c0",
+   "pinned": "4da2272da3c7fa4462a46b009e68aa5336fa60c0",
+   "main": "4da2272da3c7fa4462a46b009e68aa5336fa60c0",
+   "same_as_pinned": true,
+   "same_as_main": true
+  },
+  {
+   "public_path": "src/train/train_pbr_multi.py",
+   "local": "CUA-Net-v10_phase32/code/stage_b/train_pbr_multi.py",
+   "local_sha": "5b0f53fd64754b10e48e53264eb8a9b7be1619cd",
+   "pinned": "5b0f53fd64754b10e48e53264eb8a9b7be1619cd",
+   "main": "5b0f53fd64754b10e48e53264eb8a9b7be1619cd",
+   "same_as_pinned": true,
+   "same_as_main": true
+  },
+  {
+   "public_path": "src/train/train_p2e10.py",
+   "local": "CUA-Net-v10_phase32/code/stage_b/train_p2e10.py",
+   "local_sha": "f19d70461594d47d1929c8f7a946684cd81a9a71",
+   "pinned": "f19d70461594d47d1929c8f7a946684cd81a9a71",
+   "main": "f19d70461594d47d1929c8f7a946684cd81a9a71",
+   "same_as_pinned": true,
+   "same_as_main": true
+  },
+  {
+   "public_path": "src/eval/eval_lg.py",
+   "local": "CUA-Net-v10_phase32/code/stage_b/eval_lg.py",
+   "local_sha": "5236285836a6bb5fbb11e9ed72585850ad48f873",
+   "pinned": "9ed5a3e43a780370fb001d2263b2667a4e1a68cd",
+   "main": "9ed5a3e43a780370fb001d2263b2667a4e1a68cd",
+   "same_as_pinned": false,
+   "same_as_main": false
+  },
+  {
+   "public_path": "src/base_v6/seg_infer_v6.py",
+   "local": "CUA-Net-v6_2026/stage_b/code/seg_infer_v6.py",
+   "local_sha": "6d8689b118262b8bea7b2f2e1b1535296dbfe427",
+   "pinned": "6d8689b118262b8bea7b2f2e1b1535296dbfe427",
+   "main": "6d8689b118262b8bea7b2f2e1b1535296dbfe427",
+   "same_as_pinned": true,
+   "same_as_main": true
+  },
+  {
+   "public_path": "src/revision/rev_p2_train_queue.py",
+   "local": "CUA-Net-v10_phase32/code/review/rev_p2_train_queue.py",
+   "local_sha": "dfc5469cb94702703e1a4806aec8c96229945f5d",
+   "pinned": "dfc5469cb94702703e1a4806aec8c96229945f5d",
+   "main": "dfc5469cb94702703e1a4806aec8c96229945f5d",
+   "same_as_pinned": true,
+   "same_as_main": true
+  },
+  {
+   "public_path": "src/experiments/posh_table.py",
+   "local": "CUA-Net-v10_phase32/code/stage_b/posh_table.py",
+   "local_sha": "2be94f8abd952f4aba9093ff63024733b96a52c4",
+   "pinned": "2be94f8abd952f4aba9093ff63024733b96a52c4",
+   "main": "2be94f8abd952f4aba9093ff63024733b96a52c4",
+   "same_as_pinned": true,
+   "same_as_main": true
+  },
+  {
+   "public_path": "src/train/combined_loss.py",
+   "local": "CUA-Net-v6_2026/stage_b/code/combined_loss.py",
+   "local_sha": "missing",
+   "pinned": "52a2075aac06070f7d7cb684f5788020db38eae7",
+   "main": "52a2075aac06070f7d7cb684f5788020db38eae7",
+   "same_as_pinned": false,
+   "same_as_main": false
+  }
+ ],
+ "notes": {
+  "combined_loss": "local path in the table was wrong; the module actually imported (CUA-Net-v9_phase31/pipeline/lib/combined_loss.py) is identical to the public file. Coefficients: 0.3 class-weighted BCE + 0.4 soft Dice + 0.3 focal Tversky (gamma 0.75); train_sa passes class weights 3,1.5,1,1, ft_alpha 0.3 (FP), ft_beta 0.7 (FN).",
+  "eval_lg": "local = public + two lines added 25 Dec 2026 for the REV P2 arms (rev2* -> SegFormerSA; rev2offctl in the official-split list). All REV P2 histograms were produced by the local version; the public README / posh_table.py still describe the older three-arm analysis (9/14).",
+  "all_other_audited_files": "identical between local, the pinned public snapshot 31c557b and public main (blob SHA-1)."
+ }
+}

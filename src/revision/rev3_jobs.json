@@ -1,0 +1,1241 @@
+[
+ {
+  "tag": "rev3offcombo_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--no_se_shape",
+   "--he_sampler",
+   "size"
+  ],
+  "study": "L4 combination",
+  "components": [
+   "L1",
+   "L3"
+  ]
+ },
+ {
+  "tag": "rev3offhicomp_s1",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only055",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "1",
+   "--ma_sampler",
+   "component"
+  ],
+  "study": "A4-MAspec"
+ },
+ {
+  "tag": "rev3offhicomp_s2",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only055",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "2",
+   "--ma_sampler",
+   "component"
+  ],
+  "study": "A4-MAspec"
+ },
+ {
+  "tag": "rev3offcomp_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--ma_sampler",
+   "component"
+  ],
+  "study": "E2"
+ },
+ {
+  "tag": "rev3offhi_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only055",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "0"
+  ],
+  "study": "E3"
+ },
+ {
+  "tag": "rev3offhicomp_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only055",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--ma_sampler",
+   "component"
+  ],
+  "study": "E4"
+ },
+ {
+  "tag": "rev3offfov_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/revision_p2_1226/cache/idrid_off_fov",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/revision_p2_1226/cache/idrid_off_fov_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "0"
+  ],
+  "study": "E1a"
+ },
+ {
+  "tag": "rev3offclahe_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/revision_p2_1226/cache/idrid_off_clahe",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/revision_p2_1226/cache/idrid_off_fov_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "0"
+  ],
+  "study": "E1b"
+ },
+ {
+  "tag": "rev3offhf_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--hf",
+   "haar"
+  ],
+  "study": "E7"
+ },
+ {
+  "tag": "rev3offnose_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--no_se_shape"
+  ],
+  "study": "L1"
+ },
+ {
+  "tag": "rev3offhicompwb_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only055",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--ma_sampler",
+   "component",
+   "--ma_wbce",
+   "1.5"
+  ],
+  "study": "A9-MAwbce"
+ },
+ {
+  "tag": "rev3off75comp_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/revision_p2_1226/cache/idrid_only075",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--ma_sampler",
+   "component"
+  ],
+  "study": "A7-MAspec"
+ },
+ {
+  "tag": "rev3offexb_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--ex_boundary",
+   "2"
+  ],
+  "study": "L2"
+ },
+ {
+  "tag": "rev3offhes_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--he_sampler",
+   "size"
+  ],
+  "study": "L3"
+ },
+ {
+  "tag": "rev3offhfconv_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--hf",
+   "conv"
+  ],
+  "study": "E7"
+ },
+ {
+  "tag": "rev3offhicompcw5_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only055",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--ma_sampler",
+   "component",
+   "--cls_w",
+   "5,1.5,1,1"
+  ],
+  "study": "A10-MA"
+ },
+ {
+  "tag": "rev3offhicomppb1_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only055",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--ma_sampler",
+   "component",
+   "--pbr_w",
+   "1.0"
+  ],
+  "study": "A10-MA"
+ },
+ {
+  "tag": "rev3ddrpix2_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s0.58",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s1.0",
+   "--repeat",
+   "3",
+   "--partial",
+   "--seed",
+   "0",
+   "--pbr_w",
+   "0",
+   "--lg_w",
+   "0",
+   "--pix2_w",
+   "0.5"
+  ],
+  "study": "PIX2",
+  "comments": "C06"
+ },
+ {
+  "tag": "rev3offhicomp_s3",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only055",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "3",
+   "--ma_sampler",
+   "component"
+  ],
+  "study": "A7-MAspec"
+ },
+ {
+  "tag": "rev3off75comp_s1",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/revision_p2_1226/cache/idrid_only075",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "1",
+   "--ma_sampler",
+   "component"
+  ],
+  "study": "A7-MAspec"
+ },
+ {
+  "tag": "rev3ddrhicomp_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/revision_p2_1226/cache/ddr_seg_s0.75",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s1.0",
+   "--repeat",
+   "3",
+   "--partial",
+   "--seed",
+   "0",
+   "--ma_sampler",
+   "component"
+  ],
+  "study": "E4"
+ },
+ {
+  "tag": "rev3ddrnose_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s0.58",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s1.0",
+   "--repeat",
+   "3",
+   "--partial",
+   "--seed",
+   "0",
+   "--no_se_shape"
+  ],
+  "study": "L1"
+ },
+ {
+  "tag": "rev3ddrhf_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s0.58",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s1.0",
+   "--repeat",
+   "3",
+   "--partial",
+   "--seed",
+   "0",
+   "--hf",
+   "haar"
+  ],
+  "study": "E7"
+ },
+ {
+  "tag": "rev3off75comp_s2",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/revision_p2_1226/cache/idrid_only075",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "2",
+   "--ma_sampler",
+   "component"
+  ],
+  "study": "A7-MAspec"
+ },
+ {
+  "tag": "rev3nd_f0_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f0/s04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f0/nat",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--no_detach"
+  ],
+  "study": "ND",
+  "comments": "C15"
+ },
+ {
+  "tag": "rev3nd_f1_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f1/s04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f1/nat",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--no_detach"
+  ],
+  "study": "ND",
+  "comments": "C15"
+ },
+ {
+  "tag": "rev3nd_f2_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f2/s04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f2/nat",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--no_detach"
+  ],
+  "study": "ND",
+  "comments": "C15"
+ },
+ {
+  "tag": "rev3nd_f3_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f3/s04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f3/nat",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--no_detach"
+  ],
+  "study": "ND",
+  "comments": "C15"
+ },
+ {
+  "tag": "rev3nd_f4_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f4/s04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f4/nat",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--no_detach"
+  ],
+  "study": "ND",
+  "comments": "C15"
+ },
+ {
+  "tag": "rev3offtr16_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--trunc",
+   "16"
+  ],
+  "study": "TR",
+  "comments": "C15"
+ },
+ {
+  "tag": "rev3offtr64_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--trunc",
+   "64"
+  ],
+  "study": "TR",
+  "comments": "C15"
+ },
+ {
+  "tag": "rev3ddrpix2_s1",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s0.58",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s1.0",
+   "--repeat",
+   "3",
+   "--partial",
+   "--seed",
+   "1",
+   "--pbr_w",
+   "0",
+   "--lg_w",
+   "0",
+   "--pix2_w",
+   "0.5"
+  ],
+  "study": "PIX2",
+  "comments": "C06"
+ },
+ {
+  "tag": "rev3ddrpix2_s2",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s0.58",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s1.0",
+   "--repeat",
+   "3",
+   "--partial",
+   "--seed",
+   "2",
+   "--pbr_w",
+   "0",
+   "--lg_w",
+   "0",
+   "--pix2_w",
+   "0.5"
+  ],
+  "study": "PIX2",
+  "comments": "C06"
+ },
+ {
+  "tag": "rev3offlim05_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--off_lim",
+   "0.5"
+  ],
+  "study": "OFFLIM"
+ },
+ {
+  "tag": "rev3offlim10_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--off_lim",
+   "1.0"
+  ],
+  "study": "OFFLIM"
+ },
+ {
+  "tag": "rev3offpt_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--pbr_w",
+   "0.5",
+   "--lg_w",
+   "0"
+  ],
+  "study": "official four-arm"
+ },
+ {
+  "tag": "rev3offsh_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--pbr_w",
+   "0",
+   "--lg_w",
+   "0.5"
+  ],
+  "study": "official four-arm"
+ },
+ {
+  "tag": "rev3offpt_s1",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "1",
+   "--pbr_w",
+   "0.5",
+   "--lg_w",
+   "0"
+  ],
+  "study": "official four-arm"
+ },
+ {
+  "tag": "rev3offsh_s1",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "1",
+   "--pbr_w",
+   "0",
+   "--lg_w",
+   "0.5"
+  ],
+  "study": "official four-arm"
+ },
+ {
+  "tag": "rev3offpt_s2",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "2",
+   "--pbr_w",
+   "0.5",
+   "--lg_w",
+   "0"
+  ],
+  "study": "official four-arm"
+ },
+ {
+  "tag": "rev3offsh_s2",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v7_novelty/cache/idrid_only_native",
+   "--repeat",
+   "20",
+   "--seed",
+   "2",
+   "--pbr_w",
+   "0",
+   "--lg_w",
+   "0.5"
+  ],
+  "study": "official four-arm"
+ },
+ {
+  "tag": "rev3ddrnd_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s0.58",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s1.0",
+   "--repeat",
+   "3",
+   "--partial",
+   "--seed",
+   "0",
+   "--no_detach"
+  ],
+  "study": "ND",
+  "comments": "C15"
+ },
+ {
+  "tag": "rev3ddrnd_s1",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s0.58",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s1.0",
+   "--repeat",
+   "3",
+   "--partial",
+   "--seed",
+   "1",
+   "--no_detach"
+  ],
+  "study": "ND",
+  "comments": "C15"
+ },
+ {
+  "tag": "rev3unetctl_f0_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f0/s04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f0/nat",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--backbone",
+   "unet_effb0",
+   "--pbr_w",
+   "0",
+   "--lg_w",
+   "0"
+  ],
+  "study": "second backbone"
+ },
+ {
+  "tag": "rev3unetctl_f1_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f1/s04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f1/nat",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--backbone",
+   "unet_effb0",
+   "--pbr_w",
+   "0",
+   "--lg_w",
+   "0"
+  ],
+  "study": "second backbone"
+ },
+ {
+  "tag": "rev3unetctl_f2_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f2/s04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f2/nat",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--backbone",
+   "unet_effb0",
+   "--pbr_w",
+   "0",
+   "--lg_w",
+   "0"
+  ],
+  "study": "second backbone"
+ },
+ {
+  "tag": "rev3unetctl_f3_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f3/s04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f3/nat",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--backbone",
+   "unet_effb0",
+   "--pbr_w",
+   "0",
+   "--lg_w",
+   "0"
+  ],
+  "study": "second backbone"
+ },
+ {
+  "tag": "rev3unetctl_f4_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f4/s04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f4/nat",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--backbone",
+   "unet_effb0",
+   "--pbr_w",
+   "0",
+   "--lg_w",
+   "0"
+  ],
+  "study": "second backbone"
+ },
+ {
+  "tag": "rev3unetboth_f0_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f0/s04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f0/nat",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--backbone",
+   "unet_effb0",
+   "--pbr_w",
+   "0.5",
+   "--lg_w",
+   "0.5"
+  ],
+  "study": "second backbone"
+ },
+ {
+  "tag": "rev3unetboth_f1_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f1/s04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f1/nat",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--backbone",
+   "unet_effb0",
+   "--pbr_w",
+   "0.5",
+   "--lg_w",
+   "0.5"
+  ],
+  "study": "second backbone"
+ },
+ {
+  "tag": "rev3unetboth_f2_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f2/s04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f2/nat",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--backbone",
+   "unet_effb0",
+   "--pbr_w",
+   "0.5",
+   "--lg_w",
+   "0.5"
+  ],
+  "study": "second backbone"
+ },
+ {
+  "tag": "rev3unetboth_f3_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f3/s04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f3/nat",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--backbone",
+   "unet_effb0",
+   "--pbr_w",
+   "0.5",
+   "--lg_w",
+   "0.5"
+  ],
+  "study": "second backbone"
+ },
+ {
+  "tag": "rev3unetboth_f4_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f4/s04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f4/nat",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--backbone",
+   "unet_effb0",
+   "--pbr_w",
+   "0.5",
+   "--lg_w",
+   "0.5"
+  ],
+  "study": "second backbone"
+ },
+ {
+  "tag": "rev3ddrnd_s2",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s0.58",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s1.0",
+   "--repeat",
+   "3",
+   "--partial",
+   "--seed",
+   "2",
+   "--no_detach"
+  ],
+  "study": "ND",
+  "comments": "C15"
+ },
+ {
+  "tag": "rev3ddrmauxboth_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s0.58",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s1.0",
+   "--repeat",
+   "3",
+   "--partial",
+   "--seed",
+   "0",
+   "--mask_aux",
+   "--pbr_w",
+   "0.5",
+   "--lg_w",
+   "0.5"
+  ],
+  "study": "MAUX",
+  "comments": "C01;C11"
+ },
+ {
+  "tag": "rev3ddrmauxboth_s1",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s0.58",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s1.0",
+   "--repeat",
+   "3",
+   "--partial",
+   "--seed",
+   "1",
+   "--mask_aux",
+   "--pbr_w",
+   "0.5",
+   "--lg_w",
+   "0.5"
+  ],
+  "study": "MAUX",
+  "comments": "C01;C11"
+ },
+ {
+  "tag": "rev3ddrmauxboth_s2",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s0.58",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s1.0",
+   "--repeat",
+   "3",
+   "--partial",
+   "--seed",
+   "2",
+   "--mask_aux",
+   "--pbr_w",
+   "0.5",
+   "--lg_w",
+   "0.5"
+  ],
+  "study": "MAUX",
+  "comments": "C01;C11"
+ },
+ {
+  "tag": "rev3ddrmauxpt_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s0.58",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s1.0",
+   "--repeat",
+   "3",
+   "--partial",
+   "--seed",
+   "0",
+   "--mask_aux",
+   "--pbr_w",
+   "0.5",
+   "--lg_w",
+   "0"
+  ],
+  "study": "MAUX",
+  "comments": "C01;C11"
+ },
+ {
+  "tag": "rev3ddrmauxpt_s1",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s0.58",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s1.0",
+   "--repeat",
+   "3",
+   "--partial",
+   "--seed",
+   "1",
+   "--mask_aux",
+   "--pbr_w",
+   "0.5",
+   "--lg_w",
+   "0"
+  ],
+  "study": "MAUX",
+  "comments": "C01;C11"
+ },
+ {
+  "tag": "rev3ddrmauxpt_s2",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s0.58",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s1.0",
+   "--repeat",
+   "3",
+   "--partial",
+   "--seed",
+   "2",
+   "--mask_aux",
+   "--pbr_w",
+   "0.5",
+   "--lg_w",
+   "0"
+  ],
+  "study": "MAUX",
+  "comments": "C01;C11"
+ },
+ {
+  "tag": "rev3ddrmauxsh_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s0.58",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s1.0",
+   "--repeat",
+   "3",
+   "--partial",
+   "--seed",
+   "0",
+   "--mask_aux",
+   "--pbr_w",
+   "0",
+   "--lg_w",
+   "0.5"
+  ],
+  "study": "MAUX",
+  "comments": "C01;C11"
+ },
+ {
+  "tag": "rev3ddrmauxsh_s1",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s0.58",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s1.0",
+   "--repeat",
+   "3",
+   "--partial",
+   "--seed",
+   "1",
+   "--mask_aux",
+   "--pbr_w",
+   "0",
+   "--lg_w",
+   "0.5"
+  ],
+  "study": "MAUX",
+  "comments": "C01;C11"
+ },
+ {
+  "tag": "rev3ddrmauxsh_s2",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s0.58",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v6_2026/cache/ddr_seg_s1.0",
+   "--repeat",
+   "3",
+   "--partial",
+   "--seed",
+   "2",
+   "--mask_aux",
+   "--pbr_w",
+   "0",
+   "--lg_w",
+   "0.5"
+  ],
+  "study": "MAUX",
+  "comments": "C01;C11"
+ },
+ {
+  "tag": "rev3unetbothdf_f0_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f0/s04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f0/nat",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--backbone",
+   "unet_effb0",
+   "--pbr_w",
+   "0.5",
+   "--lg_w",
+   "0.5",
+   "--detach_feat"
+  ],
+  "study": "second backbone C20b"
+ },
+ {
+  "tag": "rev3unetbothdf_f1_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f1/s04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f1/nat",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--backbone",
+   "unet_effb0",
+   "--pbr_w",
+   "0.5",
+   "--lg_w",
+   "0.5",
+   "--detach_feat"
+  ],
+  "study": "second backbone C20b"
+ },
+ {
+  "tag": "rev3unetbothdf_f2_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f2/s04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f2/nat",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--backbone",
+   "unet_effb0",
+   "--pbr_w",
+   "0.5",
+   "--lg_w",
+   "0.5",
+   "--detach_feat"
+  ],
+  "study": "second backbone C20b"
+ },
+ {
+  "tag": "rev3unetbothdf_f3_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f3/s04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f3/nat",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--backbone",
+   "unet_effb0",
+   "--pbr_w",
+   "0.5",
+   "--lg_w",
+   "0.5",
+   "--detach_feat"
+  ],
+  "study": "second backbone C20b"
+ },
+ {
+  "tag": "rev3unetbothdf_f4_s0",
+  "args": [
+   "--cache",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f4/s04",
+   "--native",
+   "/mnt/cuanet/folder2/disk2/CUA-Net-v10_phase32/derived/idrid_cv/f4/nat",
+   "--repeat",
+   "20",
+   "--seed",
+   "0",
+   "--backbone",
+   "unet_effb0",
+   "--pbr_w",
+   "0.5",
+   "--lg_w",
+   "0.5",
+   "--detach_feat"
+  ],
+  "study": "second backbone C20b"
+ }
+]

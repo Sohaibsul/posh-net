@@ -1,0 +1,176 @@
+{
+ "n_valid": 149,
+ "n_ma_positive_valid": 132,
+ "files": [
+  "007-2846-100.npz",
+  "007-2848-100.npz",
+  "007-2852-100.npz",
+  "007-2883-100.npz",
+  "007-2976-100.npz",
+  "007-2983-100.npz",
+  "007-2998-100.npz",
+  "007-3008-100.npz",
+  "007-3036-100.npz",
+  "007-3038-100.npz",
+  "007-3040-100.npz",
+  "007-3045-100.npz",
+  "007-4035-200.npz",
+  "007-5730-300.npz",
+  "007-5797-300.npz",
+  "007-5800-300.npz",
+  "007-5803-300.npz",
+  "007-5831-300.npz",
+  "007-5832-300.npz",
+  "007-5843-300.npz",
+  "007-5844-300.npz",
+  "007-5846-300.npz",
+  "007-5849-300.npz",
+  "007-5851-300.npz",
+  "007-5854-300.npz",
+  "007-5856-300.npz",
+  "007-5863-300.npz",
+  "007-5869-300.npz",
+  "007-5872-300.npz",
+  "007-5873-300.npz",
+  "007-5881-300.npz",
+  "007-5882-300.npz",
+  "007-5883-300.npz",
+  "007-5886-300.npz",
+  "007-5888-300.npz",
+  "007-5932-300.npz",
+  "007-5935-300.npz",
+  "007-5937-300.npz",
+  "007-5938-300.npz",
+  "007-5939-300.npz",
+  "007-5941-300.npz",
+  "007-5942-300.npz",
+  "007-5944-300.npz",
+  "007-5951-300.npz",
+  "007-5956-300.npz",
+  "007-5960-300.npz",
+  "007-5985-300.npz",
+  "007-6008-300.npz",
+  "007-6054-300.npz",
+  "007-6084-300.npz",
+  "007-6106-300.npz",
+  "007-6107-300.npz",
+  "007-6113-300.npz",
+  "007-6121-300.npz",
+  "007-6126-300.npz",
+  "007-6128-300.npz",
+  "007-6129-300.npz",
+  "007-6130-300.npz",
+  "007-6161-300.npz",
+  "007-6162-300.npz"
+ ],
+ "rows": {
+  "Control rev2ddrctl_s0 (seg)": {
+   "images": 60,
+   "pixel_dice_at_0_5": 0.49360833758472417,
+   "pixel_FN_share_missed_MAs": 0.5763567028454092,
+   "pixel_FN_share_under_segmentation": 0.4236432971545908,
+   "pixel_FP_share_halo_within_3px": 0.6802667269439421,
+   "pixel_FP_share_false_blobs": 0.31973327305605787,
+   "FP_pixels_per_FN_pixel": 1.0381930184804928,
+   "matched_area_ratio_q": [
+    1.028,
+    1.5,
+    2.167
+   ],
+   "matched_component_IoU_q": [
+    0.292,
+    0.435,
+    0.558
+   ],
+   "vessel_like_share_true": 0.974496644295302,
+   "vessel_like_share_false": 0.8490566037735849,
+   "recall_GT_MA_at_threshold": {
+    "0.1": 0.6920444824636441,
+    "0.3": 0.6706586826347305,
+    "0.5": 0.6501283147989735
+   },
+   "share_MA_all_below_0_1": 0.30795551753635586,
+   "n_GT_MA": 1169,
+   "counts": {
+    "fn_missed": 9824,
+    "fn_under": 7221,
+    "fp_halo": 12038,
+    "fp_blob": 5658,
+    "tp": 16932,
+    "gt": 33977
+   }
+  },
+  "PoSh-Net ddrsa_s0 (seg only)": {
+   "images": 60,
+   "pixel_dice_at_0_5": 0.4869816779170685,
+   "pixel_FN_share_missed_MAs": 0.4598842921078485,
+   "pixel_FN_share_under_segmentation": 0.5401157078921515,
+   "pixel_FP_share_halo_within_3px": 0.6684626926749421,
+   "pixel_FP_share_false_blobs": 0.331537307325058,
+   "FP_pixels_per_FN_pixel": 0.8002401484554088,
+   "matched_area_ratio_q": [
+    0.75,
+    1.222,
+    1.923
+   ],
+   "matched_component_IoU_q": [
+    0.25,
+    0.409,
+    0.528
+   ],
+   "vessel_like_share_true": 0.9362808842652796,
+   "vessel_like_share_false": 0.8247011952191236,
+   "recall_GT_MA_at_threshold": {
+    "0.1": 0.8015397775876818,
+    "0.3": 0.7228400342172797,
+    "0.5": 0.6783575705731394
+   },
+   "share_MA_all_below_0_1": 0.1984602224123182,
+   "n_GT_MA": 1169,
+   "counts": {
+    "fn_missed": 8426,
+    "fn_under": 9896,
+    "fp_halo": 9801,
+    "fp_blob": 4861,
+    "tp": 15655,
+    "gt": 33977
+   }
+  },
+  "PoSh-Net ddrsa_s0 (0.5 seg + 0.5 render)": {
+   "images": 60,
+   "pixel_dice_at_0_5": 0.41362190993948095,
+   "pixel_FN_share_missed_MAs": 0.5006277201205223,
+   "pixel_FN_share_under_segmentation": 0.49937227987947774,
+   "pixel_FP_share_halo_within_3px": 0.7580541924471944,
+   "pixel_FP_share_false_blobs": 0.24194580755280562,
+   "FP_pixels_per_FN_pixel": 0.19614161365918983,
+   "matched_area_ratio_q": [
+    0.426,
+    0.723,
+    1.0
+   ],
+   "matched_component_IoU_q": [
+    0.25,
+    0.393,
+    0.534
+   ],
+   "vessel_like_share_true": 0.8248502994011976,
+   "vessel_like_share_false": 0.6716417910447762,
+   "recall_GT_MA_at_threshold": {
+    "0.1": 0.8152266894781864,
+    "0.3": 0.6869118905047049,
+    "0.5": 0.5680068434559452
+   },
+   "share_MA_all_below_0_1": 0.18477331052181356,
+   "n_GT_MA": 1169,
+   "counts": {
+    "fn_missed": 11963,
+    "fn_under": 11933,
+    "fp_halo": 3553,
+    "fp_blob": 1134,
+    "tp": 10081,
+    "gt": 33977
+   }
+  }
+ }
+}
